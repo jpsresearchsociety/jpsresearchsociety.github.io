@@ -1,5 +1,5 @@
 ---
-title: "About"
+title: "About and Editorial Board"
 description: "The mission of the JPS Research Society, how the journal works, and the student editorial board and faculty advisor behind it."
 intro: "The journal is run by students, for students, at John P. Stevens High School in Edison, New Jersey."
 ---
