@@ -1,0 +1,30 @@
+---
+import IssueContents from '../components/IssueContents.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getIssues } from '../lib/journal';
+
+const [latest] = await getIssues();
+---
+
+<BaseLayout
+  title="Current Issue"
+  description={latest
+    ? `Read ${latest.label} (${latest.season}): the editor's note and every article in the newest issue.`
+    : 'Our first issue is on its way.'}
+  canonicalPath={latest?.url}
+>
+  {
+    latest ? (
+      <IssueContents issue={latest} />
+    ) : (
+      <div class="wrap">
+        <header class="page-intro">
+          <h1>Current Issue</h1>
+          <p>
+            Our first issue is on its way. Would you like to be in it? <a href="/submit/">Submit your research.</a>
+          </p>
+        </header>
+      </div>
+    )
+  }
+</BaseLayout>

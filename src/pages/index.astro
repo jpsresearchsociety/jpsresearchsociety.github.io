@@ -1,0 +1,172 @@
+---
+import ArticleEntry from '../components/ArticleEntry.astro';
+import CallForSubmissions from '../components/CallForSubmissions.astro';
+import IssueCover from '../components/IssueCover.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getIssues, shorten } from '../lib/journal';
+import { settings } from '../lib/settings';
+
+const [latest] = await getIssues();
+const featured = latest?.articles.filter((article) => article.data.featured) ?? [];
+// If nobody marked an article as featured, show the first few.
+const shown = featured.length ? featured : (latest?.articles.slice(0, 3) ?? []);
+---
+
+<BaseLayout description={shorten(settings.mission, 155)}>
+  <div class="wrap page">
+    <section class="opening">
+      <div>
+        <h1>{settings.journalName}</h1>
+        <p class="tagline">{settings.tagline}</p>
+        <p class="mission">{settings.mission}</p>
+        <div class="button-row">
+          {latest && <a class="button" href="/current-issue/">Read the current issue</a>}
+          <a class="button quiet" href="/submit/">Submit your research</a>
+        </div>
+      </div>
+      {
+        latest && (
+          <a class="cover-link" href={latest.url} aria-label={`Latest issue: ${latest.label}, ${latest.season}`}>
+            <IssueCover issue={latest} eager />
+          </a>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="latest-heading">
+      <div class="section-top">
+        <h2 id="latest-heading">
+          {latest ? `Featured in ${latest.label}` : 'Our first issue is on its way'}
+        </h2>
+        {latest && <a href={latest.url}>See the full issue</a>}
+      </div>
+      {
+        shown.map((article) => (
+          <div class="row">
+            <ArticleEntry article={article} />
+          </div>
+        ))
+      }
+      {
+        shown.length === 0 && (
+          <p>{latest ? 'Articles for this issue are on their way.' : 'Check back soon, or submit your own work below.'}</p>
+        )
+      }
+    </section>
+
+    <CallForSubmissions />
+
+    <nav class="quick-links" aria-label="Quick links">
+      <a href="/submit/">
+        <strong>Submit</strong>
+        <span>Who can submit, how to format your paper, and how review works</span>
+      </a>
+      <a href="/issues/">
+        <strong>Past Issues</strong>
+        <span>Every issue we have published, newest first</span>
+      </a>
+      <a href="/browse/">
+        <strong>Browse</strong>
+        <span>Search all articles or filter them by field</span>
+      </a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .opening {
+    display: grid;
+    gap: 2.75rem clamp(3rem, 8vw, 7rem);
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 1.6rem + 4.6vw, 4.6rem);
+    letter-spacing: -0.025em;
+    line-height: 1.03;
+  }
+
+  .tagline {
+    margin-top: 1.1rem;
+    font: 400 clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem)/1.35 var(--serif);
+  }
+
+  .mission {
+    max-width: 36rem;
+    margin-block: 1.1rem 1.9rem;
+    color: var(--text-soft);
+    font-size: 1.075rem;
+  }
+
+  .cover-link {
+    display: block;
+    width: min(100%, 17rem);
+    justify-self: center;
+    text-decoration: none;
+  }
+
+  .section-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .row {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .row:last-child {
+    padding-bottom: 0;
+  }
+
+  .quick-links {
+    display: grid;
+    gap: 0 3rem;
+  }
+
+  .quick-links a {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    padding-block: 1.25rem;
+    border-top: 1.5px solid var(--accent);
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+
+  .quick-links strong {
+    color: var(--accent);
+    font: 600 1.35rem/1.25 var(--serif);
+  }
+
+  .quick-links a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  @media (width >= 48rem) {
+    .quick-links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (width >= 56rem) {
+    .opening {
+      grid-template-columns: 1fr minmax(16rem, 21rem);
+    }
+
+    .cover-link {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist." noIndex>
+  <div class="wrap">
+    <header class="page-intro">
+      <h1>We could not find that page</h1>
+      <p>The link may be old, or the address may have a typo. These pages can help you get back on track.</p>
+    </header>
+    <div class="button-row">
+      <a class="button" href="/">Go to the home page</a>
+      <a class="button quiet" href="/browse/">Search all articles</a>
+      <a class="button quiet" href="/issues/">See past issues</a>
+    </div>
+  </div>
+</BaseLayout>

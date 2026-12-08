@@ -1,0 +1,290 @@
+---
+// All articles, with filters and search. The filters are pure CSS, so they work
+// without JavaScript. Search needs JavaScript and a finished build.
+import ArticleEntry from '../components/ArticleEntry.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getArticles } from '../lib/journal';
+import { settings, slugify } from '../lib/settings';
+
+const articles = await getArticles();
+const fields = settings.fields.map((name) => ({ name, slug: slugify(name) }));
+const types = settings.articleTypes.map((name) => ({ name, slug: slugify(name) }));
+
+// When a filter is chosen, hide every article that does not match it.
+const chosen = (name: string, slug: string) => `:has(#${name} option[value="${slug}"]:checked)`;
+const rules = [
+  ...fields.map(({ slug }) => `.browse${chosen('field', slug)} .entry:not([data-field="${slug}"])`),
+  ...types.map(({ slug }) => `.browse${chosen('type', slug)} .entry:not([data-type="${slug}"])`),
+].map((selector) => `${selector}{display:none}`);
+
+// Show the "no match" message for every pair of filters that has no articles.
+for (const field of ['', ...fields.map(({ slug }) => slug)]) {
+  for (const type of ['', ...types.map(({ slug }) => slug)]) {
+    const hasMatch = articles.some(
+      ({ article: { data } }) =>
+        (!field || slugify(data.field) === field) && (!type || slugify(data.articleType) === type),
+    );
+    if (!hasMatch) rules.push(`.browse${chosen('field', field)}${chosen('type', type)} .no-match{display:block}`);
+  }
+}
+---
+
+<BaseLayout
+  title="Browse Articles"
+  description="Search every article in the journal, or filter by research field and article type."
+>
+  <style is:inline slot="head" set:html={rules.join('\n')} />
+
+  <div class="wrap browse">
+    <header class="page-intro">
+      <h1>Browse</h1>
+      <p>Search every article we have published, or filter by field and type.</p>
+    </header>
+
+    <form class="controls" id="controls" role="search" autocomplete="off">
+      <div class="control search" id="search-box" hidden>
+        <label for="query">Search</label>
+        <input type="search" id="query" placeholder="Topic, author, or keyword" enterkeyhint="search" />
+      </div>
+      <div class="control">
+        <label for="field">Field</label>
+        <select id="field">
+          <option value="">All fields</option>
+          {fields.map(({ name, slug }) => <option value={slug} data-name={name}>{name}</option>)}
+        </select>
+      </div>
+      <div class="control">
+        <label for="type">Article type</label>
+        <select id="type">
+          <option value="">All types</option>
+          {types.map(({ name, slug }) => <option value={slug} data-name={name}>{name}</option>)}
+        </select>
+      </div>
+      <button class="button quiet" type="reset">Clear</button>
+    </form>
+    <noscript>
+      <p class="message">Search needs JavaScript, which is turned off in this browser. The filters still work.</p>
+    </noscript>
+    <p class="message" id="search-message" role="status"></p>
+
+    <ol class="results" id="results" hidden></ol>
+
+    <section id="all-articles" aria-label="Articles">
+      {articles.map(({ article, issue }) => <ArticleEntry article={article} issue={issue} />)}
+      <p class="no-match">No articles match these filters yet.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = get<HTMLFormElement>('controls');
+  const query = get<HTMLInputElement>('query');
+  const field = get<HTMLSelectElement>('field');
+  const type = get<HTMLSelectElement>('type');
+  const message = get('search-message');
+  const results = get('results');
+  const allArticles = get('all-articles');
+
+  // Pagefind creates this file after the build, so it is loaded only when needed.
+  const pagefindFile = '/pagefind/pagefind.js';
+  let pagefind: any;
+  let latestSearch = 0;
+
+  function showList() {
+    results.hidden = true;
+    allArticles.hidden = false;
+    message.textContent = '';
+  }
+
+  function resultItem(result: any) {
+    const item = document.createElement('li');
+    const heading = document.createElement('h2');
+    const link = document.createElement('a');
+    const excerpt = document.createElement('p');
+    link.href = result.url;
+    link.textContent = result.meta.title;
+    excerpt.innerHTML = result.excerpt; // Pagefind escapes this and adds <mark> around matches.
+    heading.append(link);
+    item.append(heading, excerpt);
+    return item;
+  }
+
+  async function search() {
+    const words = query.value.trim();
+    const thisSearch = ++latestSearch;
+    if (!words) return showList();
+
+    try {
+      pagefind ??= await import(/* @vite-ignore */ pagefindFile);
+    } catch {
+      message.textContent = 'Search only works on the finished site. Run "npm run build", then "npm run preview".';
+      return;
+    }
+
+    const filters: Record<string, string> = {};
+    if (field.value) filters.field = field.selectedOptions[0].dataset.name!;
+    if (type.value) filters.type = type.selectedOptions[0].dataset.name!;
+
+    const found = await pagefind.search(words, { filters });
+    const items = await Promise.all(found.results.slice(0, 30).map((result: any) => result.data()));
+    if (thisSearch !== latestSearch) return; // A newer search has started.
+
+    results.replaceChildren(...items.map(resultItem));
+    results.hidden = false;
+    allArticles.hidden = true;
+    const count = found.results.length;
+    message.textContent =
+      count === 0
+        ? `Nothing found for “${words}”. Try a different word or clear the filters.`
+        : `${count} ${count === 1 ? 'result' : 'results'} for “${words}”${count > 30 ? ', showing the first 30' : ''}`;
+  }
+
+  // Keep the choices in the address, so a filtered page can be shared.
+  function saveToAddress() {
+    const address = new URL(location.href);
+    for (const [name, value] of [['q', query.value.trim()], ['field', field.value], ['type', type.value]]) {
+      if (value) address.searchParams.set(name, value);
+      else address.searchParams.delete(name);
+    }
+    history.replaceState(null, '', address);
+  }
+
+  function update() {
+    saveToAddress();
+    search();
+  }
+
+  const choices = new URLSearchParams(location.search);
+  get('search-box').hidden = false;
+  for (const [name, control] of [['q', query], ['field', field], ['type', type]] as const) {
+    if (choices.has(name)) control.value = choices.get(name)!;
+  }
+  if (field.selectedIndex < 0) field.value = '';
+  if (type.selectedIndex < 0) type.value = '';
+  if (query.value) search();
+
+  let typing: ReturnType<typeof setTimeout>;
+  query.addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = setTimeout(update, 200);
+  });
+  field.addEventListener('change', update);
+  type.addEventListener('change', update);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    update();
+  });
+  form.addEventListener('reset', () => setTimeout(update));
+</script>
+
+<style>
+  .controls {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  .control {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  label {
+    font-size: 0.925rem;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 4px;
+    background-color: var(--background);
+    color: var(--text);
+    /* 16px or more stops iPhones from zooming in on the box. */
+    font: 400 1rem/1.4 var(--sans);
+  }
+
+  input::placeholder {
+    color: var(--text-soft);
+    opacity: 1;
+  }
+
+  .message {
+    margin-top: 1rem;
+    color: var(--text-soft);
+  }
+
+  .message:empty {
+    margin: 0;
+  }
+
+  #all-articles > :global(.entry),
+  .results > :global(li) {
+    max-width: none;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #all-articles :global(.abstract),
+  .results :global(p) {
+    max-width: 46rem;
+  }
+
+  .no-match {
+    display: none;
+    padding-block: 2rem;
+  }
+
+  .results {
+    padding: 0;
+    list-style: none;
+  }
+
+  .results :global(h2) {
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+  }
+
+  .results :global(p) {
+    color: var(--text-soft);
+  }
+
+  .results :global(mark) {
+    padding-inline: 0.1em;
+    border-radius: 2px;
+    background: var(--highlight);
+    color: var(--on-highlight);
+  }
+
+  @media (width >= 34rem) {
+    .controls {
+      grid-template-columns: 1fr 1fr auto;
+    }
+
+    .search {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (width >= 60rem) {
+    .controls {
+      grid-template-columns: 2fr 1.2fr 1fr auto;
+    }
+
+    .search {
+      grid-column: auto;
+    }
+  }
+</style>

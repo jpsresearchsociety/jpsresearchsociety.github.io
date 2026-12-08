@@ -1,0 +1,20 @@
+---
+import IssueContents from '../../components/IssueContents.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getIssues } from '../../lib/journal';
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((issue) => ({ params: { id: issue.entry.id }, props: { issue } }));
+}
+
+const { issue } = Astro.props;
+const { title } = issue.entry.data;
+---
+
+<BaseLayout
+  title={title ? `${title} (${issue.label})` : `${issue.label}, ${issue.season}`}
+  description={`${issue.label} (${issue.season}): the editor's note and all articles in this issue, grouped by field.`}
+>
+  <IssueContents issue={issue} />
+</BaseLayout>

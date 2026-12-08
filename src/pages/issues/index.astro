@@ -1,0 +1,80 @@
+---
+import IssueCover from '../../components/IssueCover.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getIssues } from '../../lib/journal';
+
+const issues = await getIssues();
+---
+
+<BaseLayout title="Past Issues" description="Every issue of the journal, newest first.">
+  <div class="wrap">
+    <header class="page-intro">
+      <h1>Past Issues</h1>
+      <p>
+        {issues.length ? 'Every issue we have published, newest first.' : 'Our first issue is on its way.'}
+      </p>
+    </header>
+    <ol class="issues">
+      {
+        issues.map((issue, index) => (
+          <li>
+            <IssueCover issue={issue} eager={index < 4} />
+            <h2>
+              <a href={issue.url}>{issue.entry.data.title ?? issue.label}</a>
+            </h2>
+            <p>
+              {issue.entry.data.title && (
+                <>
+                  {issue.label}
+                  <br />
+                </>
+              )}
+              {issue.season}
+              <br />
+              {issue.articles.length} {issue.articles.length === 1 ? 'article' : 'articles'}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</BaseLayout>
+
+<style>
+  .issues {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 3rem 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    max-width: 19rem;
+  }
+
+  h2 {
+    margin-block: 1.25rem 0.4rem;
+    font-size: 1.3rem;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+  }
+
+  /* Makes the whole block, cover included, clickable. */
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  p {
+    color: var(--text-soft);
+  }
+</style>
