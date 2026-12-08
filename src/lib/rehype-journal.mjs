@@ -7,6 +7,7 @@
 //  * Everything under a "References" heading gets a hanging indent.
 //  * "- [ ] something" becomes a checklist people can tick.
 //  * [BOARD TO CONFIRM] is highlighted so nobody forgets it.
+//  * Notes written <!-- like this --> are removed.
 //
 // It also stops the build if an image has no description (needed by people who
 // use screen readers), if an equation cannot be read, or if an article contains
@@ -14,6 +15,7 @@
 
 const isElement = (node, ...tags) => node?.type === 'element' && tags.includes(node.tagName);
 const isBlank = (node) => node?.type === 'text' && !node.value.trim();
+const isNote = (node) => node.type === 'raw' && /^\s*<!--[\s\S]*-->\s*$/.test(node.value);
 const element = (tagName, properties, children) => ({ type: 'element', tagName, properties, children });
 
 function textOf(node) {
@@ -120,7 +122,7 @@ function highlightNotes(parent) {
     if (child.type !== 'text' || !child.value.includes('[BOARD TO CONFIRM]')) return child;
     return child.value.split(/(\[BOARD TO CONFIRM\])/).map((value) =>
       value === '[BOARD TO CONFIRM]'
-        ? element('mark', { className: ['to-confirm'] }, [{ type: 'text', value: value.slice(1, -1) }])
+        ? element('mark', { className: ['to-confirm'] }, [{ type: 'text', value }])
         : { type: 'text', value },
     );
   });
@@ -153,11 +155,14 @@ export default function rehypeJournal() {
             'Fix the equation. If you meant a dollar sign and not math, write \\$ instead of $.',
         );
       }
+      if (isElement(node, 'span') && node.properties.className?.includes('katex-display')) {
+        node.properties.tabIndex = 0; // Lets keyboard users scroll a wide equation on a small screen.
+      }
       if (isElement(node, 'li') && node.properties.className?.includes('task-list-item')) makeChecklist(node);
       if (node.children && !isElement(node, 'code', 'pre', 'mark')) highlightNotes(node);
     });
 
-    tree.children = groupFiguresAndTables(tree.children);
+    tree.children = groupFiguresAndTables(tree.children.filter((node) => !isNote(node)));
     markReferences(tree.children);
   };
 }

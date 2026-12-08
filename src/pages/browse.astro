@@ -70,7 +70,7 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
     <ol class="results" id="results" hidden></ol>
 
     <section id="all-articles" aria-label="Articles">
-      {articles.map(({ article, issue }) => <ArticleEntry article={article} issue={issue} />)}
+      {articles.map(({ article, issue }) => <ArticleEntry article={article} issue={issue} heading="h2" />)}
       <p class="no-match">No articles match these filters yet.</p>
     </section>
   </div>

@@ -98,7 +98,18 @@ const cite = apaCitation(article, issue.entry.data, settings.journalName, url);
 
   @media print {
     .cite {
+      gap: 6pt;
+      margin-top: 18pt;
+      padding: 12pt;
       break-inside: avoid;
+    }
+
+    h2 {
+      font-size: 13pt;
+    }
+
+    #citation {
+      font-size: 10pt;
     }
 
     .style-name {

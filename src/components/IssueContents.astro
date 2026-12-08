@@ -29,7 +29,7 @@ const hasNote = Boolean(issue.entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim()
       {
         hasNote && (
           <section class="note" aria-labelledby="note-heading">
-            <h2 id="note-heading">Editor's note</h2>
+            <h2 id="note-heading">Editor’s note</h2>
             <div class="prose">
               <Content />
             </div>

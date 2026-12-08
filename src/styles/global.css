@@ -411,6 +411,26 @@ a:hover {
     overflow: visible;
   }
 
+  .prose img {
+    width: auto;
+    max-height: 9cm;
+  }
+
+  .prose table,
+  .prose figcaption,
+  .table-note {
+    font-size: 9pt;
+  }
+
+  .prose th,
+  .prose td {
+    padding-block: 3pt;
+  }
+
+  [data-footnote-backref] {
+    display: none;
+  }
+
   p {
     orphans: 3;
     widows: 3;

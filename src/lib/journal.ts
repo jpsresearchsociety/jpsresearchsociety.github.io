@@ -13,9 +13,12 @@ export interface Issue {
   articles: Article[];
 }
 
-/** Every issue that is not a draft, newest first, with its articles. */
+/**
+ * Every issue, newest first, with its articles. Draft issues and their articles
+ * only show up in the local preview (npm run dev), never on the real site.
+ */
 export async function getIssues(): Promise<Issue[]> {
-  const entries = await getCollection('issues', ({ data }) => !data.draft);
+  const entries = await getCollection('issues', ({ data }) => import.meta.env.DEV || !data.draft);
   const articles = await getCollection('articles');
   return entries
     .map((entry) => {

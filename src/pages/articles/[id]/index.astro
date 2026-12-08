@@ -136,7 +136,12 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
   }
 
   .issue {
-    margin-bottom: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .issue a {
+    display: inline-block;
+    padding-block: 0.35rem;
   }
 
   h1 {
@@ -339,12 +344,34 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
       line-height: 1.5;
     }
 
-    .abstract p {
-      font-size: 10.5pt;
+    .authors {
+      margin-top: 10pt;
+      font-size: 11pt;
+    }
+
+    .facts {
+      margin-block: 10pt;
+      font-size: 9.5pt;
     }
 
     .abstract {
+      margin-top: 14pt;
+      padding: 12pt;
       break-inside: avoid;
+    }
+
+    .abstract h2 {
+      font-size: 13pt;
+    }
+
+    .abstract p,
+    .body :global(.reference),
+    .body :global(.footnotes) {
+      font-size: 10pt;
+    }
+
+    .abstract .keywords {
+      font-size: 9.5pt;
     }
   }
 </style>

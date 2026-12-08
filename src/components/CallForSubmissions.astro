@@ -1,20 +1,9 @@
 ---
 // The box that invites students to submit, with the next deadline.
-import { rosette } from '../lib/rosette';
 import { settings } from '../lib/settings';
-
-const ring = rosette(1, 2)[0];
 ---
 
 <section class="call" aria-labelledby="call-heading">
-  <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="0.35" aria-hidden="true">
-    <path id="call-ring" d={ring.path}></path>
-    {
-      Array.from({ length: ring.copies - 1 }, (_, copy) => (
-        <use href="#call-ring" transform={`rotate(${+((copy + 1) * ring.step).toFixed(3)})`} />
-      ))
-    }
-  </svg>
   <div class="words">
     <h2 id="call-heading">Call for Submissions</h2>
     <p>{settings.callForSubmissions}</p>
@@ -27,30 +16,13 @@ const ring = rosette(1, 2)[0];
 
 <style>
   .call {
-    position: relative;
     display: grid;
     gap: 2rem 4rem;
     align-items: center;
     padding: clamp(1.75rem, 5vw, 3.25rem);
-    overflow: hidden;
     border-radius: 6px;
     background: var(--panel);
     color: var(--on-panel);
-  }
-
-  svg {
-    position: absolute;
-    top: 50%;
-    right: -9rem;
-    width: 30rem;
-    max-width: none;
-    opacity: 0.2;
-    transform: translateY(-50%);
-  }
-
-  .words,
-  .action {
-    position: relative;
   }
 
   .words p {

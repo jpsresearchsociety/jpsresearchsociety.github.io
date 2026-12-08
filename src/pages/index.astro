@@ -26,7 +26,11 @@ const shown = featured.length ? featured : (latest?.articles.slice(0, 3) ?? []);
       </div>
       {
         latest && (
-          <a class="cover-link" href={latest.url} aria-label={`Latest issue: ${latest.label}, ${latest.season}`}>
+          <a
+            class="cover-link"
+            href={latest.url}
+            aria-label={`${settings.journalName} ${latest.label} ${latest.season}, latest issue`}
+          >
             <IssueCover issue={latest} eager />
           </a>
         )
@@ -40,13 +44,9 @@ const shown = featured.length ? featured : (latest?.articles.slice(0, 3) ?? []);
         </h2>
         {latest && <a href={latest.url}>See the full issue</a>}
       </div>
-      {
-        shown.map((article) => (
-          <div class="row">
-            <ArticleEntry article={article} />
-          </div>
-        ))
-      }
+      <div class="featured">
+        {shown.map((article) => <ArticleEntry article={article} />)}
+      </div>
       {
         shown.length === 0 && (
           <p>{latest ? 'Articles for this issue are on their way.' : 'Check back soon, or submit your own work below.'}</p>
@@ -107,7 +107,6 @@ const shown = featured.length ? featured : (latest?.articles.slice(0, 3) ?? []);
   .cover-link {
     display: block;
     width: min(100%, 17rem);
-    justify-self: center;
     text-decoration: none;
   }
 
@@ -120,13 +119,16 @@ const shown = featured.length ? featured : (latest?.articles.slice(0, 3) ?? []);
     margin-bottom: 1.5rem;
   }
 
-  .row {
-    padding-block: 1.75rem;
-    border-top: 1px solid var(--line);
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 2.25rem 3rem;
   }
 
-  .row:last-child {
-    padding-bottom: 0;
+  .featured > :global(.entry) {
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
   }
 
   .quick-links {

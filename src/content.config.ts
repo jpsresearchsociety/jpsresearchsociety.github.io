@@ -2,6 +2,7 @@
 // stops and shows the message written here. Maintainers rarely need this file.
 import { existsSync, readdirSync } from 'node:fs';
 import { basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -56,8 +57,20 @@ const onlyKnownFields = (extra = '') => ({
 });
 const privacy = 'To protect students, the site never shows emails or other personal details.';
 
-const fileNameAsId = ({ entry }: { entry: string }) =>
-  slugify(basename(entry).replace(/\.mdx?$/, ''));
+/** Uses the file name as the web address, and stops if two files share one. */
+function fileNameAsId({ entry, base }: { entry: string; base: URL }) {
+  const id = slugify(basename(entry).replace(/\.mdx?$/, ''));
+  const file = new URL(encodeURI(entry), base);
+  const other = usedIds.get(base.pathname + id);
+  if (other && other.href !== file.href && existsSync(other)) {
+    throw new Error(
+      `Two files would get the same web address, "${id}": ${fileURLToPath(other)} and ${fileURLToPath(file)}. Rename one of them.`,
+    );
+  }
+  usedIds.set(base.pathname + id, file);
+  return id;
+}
+const usedIds = new Map<string, URL>();
 
 const articles = defineCollection({
   loader: glob({ base: './content/articles', pattern: '**/*.{md,mdx}', generateId: fileNameAsId }),
