@@ -67,7 +67,7 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
     </noscript>
     <p class="message" id="search-message" role="status"></p>
 
-    <ol class="results" id="results" hidden></ol>
+    <section id="results" aria-label="Search results" hidden></section>
 
     <section id="all-articles" aria-label="Articles">
       {articles.map(({ article, issue }) => <ArticleEntry article={article} issue={issue} heading="h2" />)}
@@ -97,17 +97,10 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
     message.textContent = '';
   }
 
-  function resultItem(result: any) {
-    const item = document.createElement('li');
-    const heading = document.createElement('h2');
-    const link = document.createElement('a');
-    const excerpt = document.createElement('p');
-    link.href = result.url;
-    link.textContent = result.meta.title;
-    excerpt.innerHTML = result.excerpt; // Pagefind escapes this and adds <mark> around matches.
-    heading.append(link);
-    item.append(heading, excerpt);
-    return item;
+  // Search results look the same as the list, so copy each article from there.
+  function copyFromList(path: string) {
+    const link = allArticles.querySelector(`.title a[href="${CSS.escape(path)}"]`);
+    return link?.closest('.entry')?.cloneNode(true) ?? [];
   }
 
   async function search() {
@@ -130,10 +123,11 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
     const items = await Promise.all(found.results.slice(0, 30).map((result: any) => result.data()));
     if (thisSearch !== latestSearch) return; // A newer search has started.
 
-    results.replaceChildren(...items.map(resultItem));
+    const entries = items.flatMap((item) => copyFromList(item.url));
+    results.replaceChildren(...entries);
     results.hidden = false;
     allArticles.hidden = true;
-    const count = found.results.length;
+    const count = entries.length && found.results.length;
     message.textContent =
       count === 0
         ? `Nothing found for “${words}”. Try a different word or clear the filters.`
@@ -231,41 +225,20 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
   }
 
   #all-articles > :global(.entry),
-  .results > :global(li) {
+  #results > :global(.entry) {
     max-width: none;
     padding-block: 1.75rem;
     border-bottom: 1px solid var(--line);
   }
 
   #all-articles :global(.abstract),
-  .results :global(p) {
+  #results :global(.abstract) {
     max-width: 46rem;
   }
 
   .no-match {
     display: none;
     padding-block: 2rem;
-  }
-
-  .results {
-    padding: 0;
-    list-style: none;
-  }
-
-  .results :global(h2) {
-    margin-bottom: 0.4rem;
-    font-size: 1.4rem;
-  }
-
-  .results :global(p) {
-    color: var(--text-soft);
-  }
-
-  .results :global(mark) {
-    padding-inline: 0.1em;
-    border-radius: 2px;
-    background: var(--highlight);
-    color: var(--on-highlight);
   }
 
   @media (width >= 34rem) {

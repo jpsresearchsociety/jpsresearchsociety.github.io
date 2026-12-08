@@ -11,4 +11,4 @@ if (!entry) throw new Error(`The file content/pages/${Astro.props.page}.md is mi
 const { Content } = await render(entry);
 ---
 
-<div class="prose" data-pagefind-body><Content /></div>
+<div class="prose"><Content /></div>

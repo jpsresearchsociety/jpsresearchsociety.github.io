@@ -43,7 +43,7 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
   <div class:list={['wrap', 'layout', { 'with-contents': isLong }]}>
     <article data-pagefind-body>
       <header>
-        <p class="print-only">{settings.journalName}, {issue.label}, {issue.season}</p>
+        <p class="print-only" data-pagefind-ignore>{settings.journalName}, {issue.label}, {issue.season}</p>
         <p class="issue no-print" data-pagefind-ignore>
           <a href={issue.url}>{issue.label}, {issue.season}</a>
         </p>
@@ -81,7 +81,7 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
         </dl>
         {
           pdf && (
-            <a class="button" href={pdfUrl(article)} download>
+            <a class="button" href={pdfUrl(article)} download data-pagefind-ignore>
               Download PDF
             </a>
           )
