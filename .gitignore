@@ -1,0 +1,10 @@
+# Made by the build, never edited by hand
+dist/
+.astro/
+node_modules/
+
+# Computer files that do not belong in the project
+.DS_Store
+*.log
+.env*
+.claude/

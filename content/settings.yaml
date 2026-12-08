@@ -1,0 +1,89 @@
+# ==================================================================
+#  SITE SETTINGS
+#  Change something here once and it updates on every page.
+#
+#  Tips
+#  * Only change the part after the colon.
+#  * Keep the quotation marks around the text.
+#  * Lines that start with # are notes. The site ignores them.
+# ==================================================================
+
+
+# ---------- The basics ----------
+
+journalName: "The JPS Journal of Student Research"
+
+# One short line shown under the journal name on the home page.
+tagline: "[TAGLINE]"
+
+# The ONE club email used everywhere on the site. Never use a student's own email.
+contactEmail: "[CONTACT EMAIL]"
+
+# The submission form. Open your Google Form the way a student would see it,
+# then copy the full address from the top of the browser. It looks like this:
+# https://docs.google.com/forms/d/e/LONG-CODE/viewform
+formLink: "[GOOGLE FORM LINK]"
+
+# The next submission deadline, written the way you want people to read it.
+# Example: "Friday, January 29, 2027"
+deadline: "[DEADLINE]"
+
+
+# ---------- Short texts ----------
+
+# Shown on the home page. Keep it to 2 or 3 sentences.
+mission: >-
+  We publish original research, review articles, and short research briefs
+  written by students at John P. Stevens High School, in every field from
+  biology to the social sciences. Our goal is to give careful student work a
+  place where anyone can read it, cite it, and build on it.
+
+# Shown in the Call for Submissions box.
+callForSubmissions: >-
+  Finished a science fair project, a class paper, or a study of your own?
+  Send it to us. You do not need any publishing experience.
+
+
+# ---------- The club ----------
+
+clubName: "JPS Research Society"
+schoolName: "John P. Stevens High School"
+location: "Edison, New Jersey"
+facultyAdvisor: "Mr. Regalon"
+
+
+# ---------- Optional ----------
+
+# The journal's ISSN, if you register one. Leave it as "" to hide it.
+issn: ""
+
+# Full links to the club's social pages. Leave one as "" to hide it.
+# You can add more lines in the same style.
+socialLinks:
+  Instagram: ""
+  LinkedIn: ""
+  YouTube: ""
+
+
+# ---------- Lists used by articles ----------
+
+# The research fields an article can belong to. Add, rename or remove lines.
+# If you rename a field, also change it in every article that uses it.
+fields:
+  - Biology
+  - Chemistry
+  - Physics
+  - Computer Science
+  - Engineering
+  - Mathematics
+  - Neuroscience and Psychology
+  - Medicine and Health
+  - Environmental Science
+  - Social Sciences
+
+# The kinds of article the journal accepts. If you change these, also update
+# the table in content/pages/submit.md
+articleTypes:
+  - Original Research
+  - Review Article
+  - Research Brief

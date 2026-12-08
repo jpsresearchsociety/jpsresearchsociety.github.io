@@ -1,0 +1,30 @@
+# ==================================================================
+#  EDITORIAL BOARD
+#  Each person starts with a dash. Copy a whole block to add someone,
+#  or delete a whole block to remove someone. The website shows them in
+#  the same order as this file.
+#
+#  name    First and last name only.
+#  role    For example: Editor in Chief
+#  grade   9, 10, 11 or 12
+#  bio     Optional. One or two sentences. Delete the line if not used.
+#  photo   Optional. Upload it to content/images first, then add a line:
+#            photo: "./images/file-name.jpg"
+#          Get permission from the student and a parent before using one.
+#
+#  Never add emails, phone numbers or social accounts of students.
+# ==================================================================
+
+- name: "Sample Editor"
+  role: "Editor in Chief"
+  grade: 12
+  bio: "This is a placeholder. Replace it with one or two sentences about the editor and the research they enjoy."
+
+- name: "Sample Reviewer"
+  role: "Managing Editor"
+  grade: 11
+  bio: "This is a placeholder. A bio is optional, and you can delete this line."
+
+- name: "Sample Designer"
+  role: "Layout and Web Editor"
+  grade: 10
