@@ -1,0 +1,100 @@
+---
+// An issue's cover. Uses the cover image if the issue has one. If not, it draws
+// a cover with a pattern that is different for every issue. The cover repeats
+// information shown next to it, so screen readers skip it.
+import { Image } from 'astro:assets';
+import type { Issue } from '../lib/journal';
+import { rosette } from '../lib/rosette';
+import { settings } from '../lib/settings';
+
+interface Props {
+  issue: Issue;
+  /** Set on covers visible as soon as the page opens. */
+  eager?: boolean;
+}
+
+const { issue, eager = false } = Astro.props;
+const { volume, issue: number, cover } = issue.entry.data;
+const rings = rosette(volume, number);
+---
+
+<div class="cover" aria-hidden="true">
+  {
+    cover ? (
+      <Image src={cover} alt="" width={720} loading={eager ? 'eager' : 'lazy'} />
+    ) : (
+      <div class="drawn">
+        <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="0.35">
+          {rings.map((ring, index) => (
+            <>
+              <path id={`${issue.entry.id}-ring-${index}`} d={ring.path} />
+              {Array.from({ length: ring.copies - 1 }, (_, copy) => (
+                <use
+                  href={`#${issue.entry.id}-ring-${index}`}
+                  transform={`rotate(${+((copy + 1) * ring.step).toFixed(3)})`}
+                />
+              ))}
+            </>
+          ))}
+        </svg>
+        <p class="journal">{settings.journalName}</p>
+        <p class="number">
+          <span>{issue.label}</span>
+          <span>{issue.season}</span>
+        </p>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .cover {
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow:
+      0 1px 2px rgb(10 20 40 / 0.2),
+      0 0.75rem 2rem rgb(10 20 40 / 0.16);
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+  }
+
+  .drawn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 3 / 4;
+    padding: 8cqi;
+    overflow: hidden;
+    background: var(--panel);
+    color: var(--on-panel);
+  }
+
+  svg {
+    position: absolute;
+    top: 27%;
+    left: 22%;
+    width: 112%;
+    max-width: none;
+    opacity: 0.62;
+  }
+
+  .journal {
+    position: relative;
+    max-width: 78cqi;
+    font: 500 10.4cqi/1.08 var(--serif);
+    letter-spacing: -0.015em;
+  }
+
+  .number {
+    position: relative;
+    display: grid;
+    width: fit-content;
+    font: 500 4.6cqi/1.45 var(--sans);
+  }
+</style>

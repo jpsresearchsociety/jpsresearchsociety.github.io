@@ -1,0 +1,56 @@
+/* ==================================================================
+   COLORS AND FONTS
+   To switch to school colors, change --accent and --panel below, once
+   for light mode and once for dark mode.
+
+   --accent  links, buttons and headings. Must be dark in light mode and
+             light in dark mode, so it can be read on the background.
+   --panel   solid blocks with white text on them, like issue covers and
+             the Call for Submissions box. Must be dark in both modes.
+
+   Check a new color at https://webaim.org/resources/contrastchecker/
+   (aim for a ratio of 4.5 or more).
+   ================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --accent: #14305c;
+  --panel: #14305c;
+  --on-panel: #ffffff;
+
+  --background: #ffffff;
+  --surface: #f3f6fa;
+  --text: #1a2230;
+  --text-soft: #4c586a;
+  --line: #d5dde8;
+  --line-strong: #8391a5;
+  --highlight: #ffe9a8;
+  --on-highlight: #3d2f00;
+
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --page-width: 72rem;
+  /* About 70 characters of article text per line. */
+  --reading-width: 37.5rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --header-height: 4.25rem;
+}
+
+/* "screen" keeps printed pages light even when the computer is in dark mode. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --accent: #a6c4f5;
+    --panel: #1c3966;
+
+    --background: #0e1522;
+    --surface: #17202f;
+    --text: #e5eaf2;
+    --text-soft: #aab6c8;
+    --line: #2b384c;
+    --line-strong: #6c7d96;
+    --highlight: #5a4710;
+    --on-highlight: #ffefc2;
+  }
+}

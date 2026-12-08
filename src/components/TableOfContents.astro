@@ -1,0 +1,42 @@
+---
+interface Props {
+  sections: { depth: number; slug: string; text: string }[];
+}
+---
+
+<nav aria-label="In this article">
+  <ol>
+    {
+      Astro.props.sections.map(({ depth, slug, text }) => (
+        <li class:list={{ sub: depth === 3 }}>
+          <a href={`#${slug}`}>{text}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  ol {
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  a {
+    display: block;
+    padding-block: 0.4rem;
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .sub {
+    padding-left: 1.1rem;
+  }
+</style>

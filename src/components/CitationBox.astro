@@ -1,0 +1,108 @@
+---
+// "How to cite", in APA style. The copy button needs JavaScript, so it stays
+// hidden without it. The citation itself can always be selected and copied.
+import { apaCitation } from '../lib/citation';
+import type { Article, Issue } from '../lib/journal';
+import { settings } from '../lib/settings';
+
+interface Props {
+  article: Article;
+  issue: Issue;
+  url: string;
+}
+
+const { article, issue, url } = Astro.props;
+const cite = apaCitation(article, issue.entry.data, settings.journalName, url);
+---
+
+<section class="cite" aria-labelledby="cite-heading">
+  <h2 id="cite-heading">How to cite</h2>
+  <p id="citation">{cite.lead} {cite.title} <i>{cite.journal}</i>, <i>{cite.volume}</i>{cite.issue} {cite.url}</p>
+  <button class="button quiet" id="copy-citation" type="button" hidden>Copy citation</button>
+  <span class="visually-hidden" role="status" id="copy-status"></span>
+  <p class="style-name">APA style, 7th edition</p>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-citation')!;
+  const citation = document.querySelector<HTMLElement>('#citation')!;
+  const status = document.querySelector<HTMLElement>('#copy-status')!;
+
+  // Copies with italics for Google Docs and Word, and as plain text elsewhere.
+  async function copy() {
+    const text = citation.innerText.trim();
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+          'text/html': new Blob([citation.innerHTML.trim()], { type: 'text/html' }),
+        }),
+      ]);
+    } catch {
+      await navigator.clipboard.writeText(text);
+    }
+  }
+
+  if (navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await copy();
+        button.textContent = 'Copied';
+        status.textContent = 'Citation copied';
+      } catch {
+        button.textContent = 'Select the text above to copy it';
+      }
+      setTimeout(() => {
+        button.textContent = 'Copy citation';
+        status.textContent = '';
+      }, 2500);
+    });
+  }
+</script>
+
+<style>
+  .cite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 3.5rem;
+    padding: clamp(1.25rem, 4vw, 1.9rem);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  h2,
+  #citation {
+    flex-basis: 100%;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  #citation {
+    font: 400 1.0625rem/1.6 var(--serif);
+    overflow-wrap: anywhere;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  .style-name {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  @media print {
+    .cite {
+      break-inside: avoid;
+    }
+
+    .style-name {
+      display: none;
+    }
+  }
+</style>

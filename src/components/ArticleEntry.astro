@@ -1,0 +1,95 @@
+---
+// One article in a list: on the home page, in an issue, and on Browse.
+import { articleUrl, formatDate, pdfUrl, shorten, type Article, type Issue } from '../lib/journal';
+import { slugify } from '../lib/settings';
+
+interface Props {
+  article: Article;
+  /** Pass the issue to show which one the article is in. */
+  issue?: Issue;
+  heading?: 'h3' | 'h4';
+  showField?: boolean;
+  showAbstract?: boolean;
+}
+
+const { article, issue, heading: Heading = 'h3', showField = true, showAbstract = true } = Astro.props;
+const { title, authors, field, articleType, abstract, pdf, datePublished } = article.data;
+---
+
+<article class="entry" data-field={slugify(field)} data-type={slugify(articleType)}>
+  <p class="kind">
+    {showField && <span class="field">{field}</span>}
+    <span>{articleType}</span>
+  </p>
+  <Heading class="title"><a href={articleUrl(article)}>{title}</a></Heading>
+  <p class="authors">{authors.map((author) => author.name).join(', ')}</p>
+  {showAbstract && <p class="abstract">{shorten(abstract, 210)}</p>}
+  {
+    (issue || pdf) && (
+      <p class="details">
+        {issue && (
+          <>
+            <a href={issue.url}>{issue.label}</a>
+            <span>{formatDate(datePublished)}</span>
+          </>
+        )}
+        {pdf && (
+          <a href={pdfUrl(article)}>
+            PDF<span class="visually-hidden"> of {title}</span>
+          </a>
+        )}
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 46rem;
+  }
+
+  .kind,
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  .field {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .title {
+    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+
+  .title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .authors {
+    font-weight: 500;
+  }
+
+  .abstract {
+    color: var(--text-soft);
+  }
+
+  .details {
+    margin-top: 0.15rem;
+  }
+</style>

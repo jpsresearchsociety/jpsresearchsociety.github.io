@@ -1,0 +1,423 @@
+/* Shared look of every page. Colors and fonts are set in theme.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 9vw, 7rem);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  color: var(--accent);
+  font-size: clamp(2.1rem, 1.5rem + 2.7vw, 3.25rem);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
+  letter-spacing: -0.008em;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul,
+ol,
+dl,
+figure {
+  margin: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--background);
+  font: 600 0.975rem/1.25 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--text-soft));
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button.quiet:hover {
+  background: var(--surface);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Simple page opening (Submit, About, Browse...) ---------- */
+
+.page-intro {
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.page-intro p {
+  margin-top: 1rem;
+  color: var(--text-soft);
+  font-size: 1.15rem;
+}
+
+/* ---------- Text written in Markdown ---------- */
+
+.prose {
+  max-width: 42rem;
+  overflow-wrap: break-word;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+}
+
+.prose h3 {
+  margin-top: 1.8em;
+}
+
+.prose > h2:first-child,
+.prose > h3:first-child {
+  margin-top: 0;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.7em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.45em;
+}
+
+.prose li::marker {
+  color: var(--text-soft);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.25em;
+  border-left: 1px solid var(--line-strong);
+  color: var(--text-soft);
+}
+
+.prose code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 0.88em;
+}
+
+.prose pre {
+  padding: 1rem 1.15rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prose .contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .task-list-item label {
+  display: flex;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.prose .task-list-item input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--accent);
+}
+
+.to-confirm {
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  background: var(--highlight);
+  color: var(--on-highlight);
+  font: 600 0.75em/1.4 var(--sans);
+  white-space: nowrap;
+}
+
+/* ---------- Figures, tables and equations ---------- */
+
+.prose figure,
+.prose > .table-scroll,
+.prose > p:has(> img:only-child) {
+  margin-block: 2em;
+}
+
+.prose img {
+  display: block;
+  margin-inline: auto;
+  border-radius: 3px;
+  /* Charts are usually drawn on white, so keep white behind them in dark mode. */
+  background: #fff;
+}
+
+.prose figcaption,
+.table-note {
+  color: var(--text-soft);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prose figcaption strong {
+  color: var(--text);
+}
+
+.prose img + figcaption {
+  margin-top: 0.85rem;
+}
+
+.table-figure figcaption {
+  margin-bottom: 0.75rem;
+}
+
+.table-note {
+  margin-top: 0.6rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block: 1.5px solid var(--text);
+  font-family: var(--sans);
+  font-size: 0.925rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.prose th,
+.prose td {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th:first-child,
+.prose td:first-child {
+  padding-left: 0;
+}
+
+.prose th {
+  border-bottom: 1px solid var(--text);
+  font-weight: 600;
+}
+
+.prose tbody tr + tr > * {
+  border-top: 1px solid var(--line);
+}
+
+/* Markdown writes column alignment as an attribute or a style. */
+.prose [align='right'] {
+  text-align: right;
+}
+
+.prose [align='center'] {
+  text-align: center;
+}
+
+.prose .katex-display {
+  margin-block: 1.5em;
+  padding-block: 0.35em;
+  overflow: auto hidden;
+}
+
+.prose .katex {
+  font-size: 1.1em;
+}
+
+/* ---------- Printing ---------- */
+
+@page {
+  margin: 2cm;
+}
+
+@media print {
+  body {
+    display: block;
+    font-size: 10.5pt;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .no-print,
+  .button {
+    display: none !important;
+  }
+
+  .wrap,
+  .prose {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1 {
+    font-size: 22pt;
+  }
+
+  .prose h2 {
+    font-size: 14pt;
+  }
+
+  .prose h3 {
+    font-size: 12pt;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  figure,
+  .table-scroll,
+  tr,
+  .katex-display,
+  .reference {
+    break-inside: avoid;
+  }
+
+  .table-scroll,
+  .prose .katex-display {
+    overflow: visible;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

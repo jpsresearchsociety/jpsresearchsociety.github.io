@@ -1,0 +1,7 @@
+---
+// The club email as a link. While it is still a placeholder, it shows as text.
+import { isPlaceholder, settings } from '../lib/settings';
+const { contactEmail } = settings;
+---
+
+{isPlaceholder(contactEmail) ? <span>{contactEmail}</span> : <a href={`mailto:${contactEmail}`}>{contactEmail}</a>}

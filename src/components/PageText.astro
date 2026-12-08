@@ -1,0 +1,14 @@
+---
+// The words of a page, from a file in content/pages.
+import { getEntry, render } from 'astro:content';
+
+interface Props {
+  page: 'submit' | 'about' | 'get-involved' | 'contact';
+}
+
+const entry = await getEntry('pages', Astro.props.page);
+if (!entry) throw new Error(`The file content/pages/${Astro.props.page}.md is missing.`);
+const { Content } = await render(entry);
+---
+
+<div class="prose" data-pagefind-body><Content /></div>

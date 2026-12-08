@@ -1,0 +1,131 @@
+---
+// A full issue: title, editor's note, and contents grouped by field.
+// Used by Current Issue and by each issue's own page.
+import { render } from 'astro:content';
+import { formatDate, groupByField, isoDate, type Issue } from '../lib/journal';
+import ArticleEntry from './ArticleEntry.astro';
+import IssueCover from './IssueCover.astro';
+
+interface Props {
+  issue: Issue;
+}
+
+const { issue } = Astro.props;
+const { title, publishDate } = issue.entry.data;
+const { Content } = await render(issue.entry);
+const hasNote = Boolean(issue.entry.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
+---
+
+<div class="wrap">
+  <header class="opening">
+    <div class="cover-box"><IssueCover issue={issue} eager /></div>
+    <div>
+      <h1>{title ?? issue.label}</h1>
+      <p class="facts">
+        {title && <span>{issue.label}</span>}
+        <span>{issue.season}</span>
+        <span>Published <time datetime={isoDate(publishDate)}>{formatDate(publishDate)}</time></span>
+      </p>
+      {
+        hasNote && (
+          <section class="note" aria-labelledby="note-heading">
+            <h2 id="note-heading">Editor's note</h2>
+            <div class="prose">
+              <Content />
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </header>
+
+  <section aria-labelledby="contents-heading">
+    <h2 id="contents-heading" class="contents-heading">In this issue</h2>
+    {issue.articles.length === 0 && <p>Articles for this issue are on their way.</p>}
+    {
+      groupByField(issue.articles).map(({ field, articles }) => (
+        <section class="group">
+          <h3>{field}</h3>
+          <div class="entries">
+            {articles.map((article) => (
+              <ArticleEntry article={article} heading="h4" showField={false} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </section>
+</div>
+
+<style>
+  .opening {
+    display: grid;
+    gap: 2rem clamp(2.5rem, 6vw, 5rem);
+    margin-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .cover-box {
+    width: min(100%, 13rem);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.5rem;
+    margin-top: 1rem;
+    color: var(--text-soft);
+  }
+
+  .note {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .note h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  .note .prose {
+    max-width: var(--reading-width);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .contents-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .group {
+    display: grid;
+    gap: 1rem 2.5rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .group h3 {
+    color: var(--accent);
+    font: 600 1.05rem/1.4 var(--sans);
+  }
+
+  .entries {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  @media (width >= 48rem) {
+    .opening {
+      grid-template-columns: minmax(13rem, 18rem) 1fr;
+    }
+
+    .cover-box {
+      width: 100%;
+    }
+
+    .group {
+      grid-template-columns: 13rem 1fr;
+    }
+  }
+</style>

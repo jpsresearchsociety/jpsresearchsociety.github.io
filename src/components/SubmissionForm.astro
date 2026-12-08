@@ -1,0 +1,76 @@
+---
+// The Google Form. Nothing from Google loads until someone opens the form, so
+// the rest of the site stays free of outside cookies.
+import { isPlaceholder, settings } from '../lib/settings';
+
+const { formLink } = settings;
+const ready = !isPlaceholder(formLink);
+const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
+---
+
+<section class="form" id="form" aria-labelledby="form-heading">
+  <h2 id="form-heading">Submission form</h2>
+  {
+    ready ? (
+      <>
+        <p>The form is a Google Form. It opens in a new tab, or you can fill it out right here.</p>
+        <a class="button" href={formLink} target="_blank" rel="noopener">
+          Open the form in a new tab
+        </a>
+        <details>
+          <summary>Fill out the form on this page</summary>
+          <p>
+            If the form does not appear, <a href={formLink}>use this link instead</a>.
+          </p>
+          <iframe src={embedLink} title="Submission form" loading="lazy" />
+        </details>
+      </>
+    ) : (
+      <p class="waiting">
+        {formLink} The form will show up here once its link is added to <code>content/settings.yaml</code>.
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    max-width: 42rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  details {
+    width: 100%;
+  }
+
+  summary {
+    padding-block: 0.6rem;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    min-height: 36rem;
+    margin-top: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .waiting {
+    width: 100%;
+    padding: 1.5rem;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+</style>
