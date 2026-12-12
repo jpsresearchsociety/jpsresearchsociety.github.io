@@ -2,6 +2,7 @@
 // The Google Form. Nothing from Google loads until someone opens the form, so
 // the rest of the site stays free of outside cookies.
 import { isPlaceholder, settings } from '../lib/settings';
+import Email from './Email.astro';
 
 const { formLink } = settings;
 const ready = !isPlaceholder(formLink);
@@ -31,6 +32,7 @@ const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
       </p>
     )
   }
+  <p class="questions">Questions before you submit? Email us: <Email /></p>
 </section>
 
 <style>
@@ -63,6 +65,10 @@ const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
     margin-top: 1rem;
     border: 1px solid var(--line);
     background: #fff;
+  }
+
+  .questions {
+    overflow-wrap: anywhere;
   }
 
   .waiting {

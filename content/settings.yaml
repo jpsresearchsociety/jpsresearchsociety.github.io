@@ -17,10 +17,10 @@ journalName: "The JPS Journal of Student Research"
 subtitle: "A student research journal of John P. Stevens High School"
 
 # One short line shown under the journal name on the home page.
-tagline: "[TAGLINE]"
+tagline: "Where student curiosity becomes published research."
 
 # The ONE club email used everywhere on the site. Never use a student's own email.
-contactEmail: "[CONTACT EMAIL]"
+contactEmail: "jpsresearchsociety@gmail.com"
 
 # The submission form. Open your Google Form the way a student would see it,
 # then copy the full address from the top of the browser. It looks like this:

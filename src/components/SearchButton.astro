@@ -1,0 +1,68 @@
+---
+// The magnifying glass in the header. It opens the article search page.
+// The header has two of them, and only one shows at a time: "bar" sits beside
+// the menu button on phones and tablets, "menu" beside Submit on larger screens.
+interface Props {
+  place: 'bar' | 'menu';
+}
+
+const { place } = Astro.props;
+const here = Astro.url.pathname === '/browse/';
+---
+
+<a
+  class:list={['search-button', `in-${place}`]}
+  href="/browse/"
+  aria-label="Search articles"
+  title="Search articles"
+  aria-current={here ? 'page' : undefined}
+>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="10.5" cy="10.5" r="6.75"></circle>
+    <path d="M15.5 15.5 21 21"></path>
+  </svg>
+</a>
+
+<style>
+  .search-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .in-bar {
+    width: 2.5rem;
+    margin-inline: auto -0.75rem;
+    color: var(--navy);
+  }
+
+  .in-menu {
+    color: var(--text);
+  }
+
+  .in-menu:hover {
+    color: var(--link);
+  }
+
+  /* The same width at which the header changes its menu. */
+  @media (width < 66rem) {
+    .in-menu {
+      display: none;
+    }
+  }
+
+  @media (width >= 66rem) {
+    .in-bar {
+      display: none;
+    }
+  }
+</style>

@@ -228,7 +228,7 @@ You never have to type the website's address into a file. GitHub fills it in.
 
 ### Before you share the link
 
-- [ ] Fill in the four placeholders in `content/settings.yaml`: `[TAGLINE]`, `[CONTACT EMAIL]`, `[GOOGLE FORM LINK]`, and `[DEADLINE]`. Check the journal name too.
+- [ ] Fill in the two placeholders in `content/settings.yaml`: `[GOOGLE FORM LINK]` and `[DEADLINE]`. Check the journal name too.
 - [ ] Replace the sample topics under `callTopics` in `content/settings.yaml`.
 - [ ] Confirm the `reviewStatement` in `content/settings.yaml`.
 - [ ] Settle every `[BOARD TO CONFIRM]` in `content/pages`.
