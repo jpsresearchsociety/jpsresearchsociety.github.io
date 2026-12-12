@@ -60,7 +60,10 @@ Open `content/settings.yaml` and edit it as described above. Every setting has a
 
 For the form link, open the form the way a student would see it and copy the full address from the top of the browser. It should start with `https://docs.google.com/forms/d/e/` and have `viewform` in it. Short `forms.gle` links do not work here.
 
-The Submit page tells authors to choose between **Full paper** and **Abstract only** in the form, so the form needs a question for that.
+The Submit page tells authors to fill in two things in the form, so the form needs questions for them:
+
+* **How should we publish your paper?** Full paper or Abstract only.
+* **Previously published in** (optional). The journal's name, the year, and a link.
 
 If your form asks people to **upload a file**, Google does not let it be filled out inside another website, and people have to sign in to a Google account. The button that opens the form in a new tab still works.
 
@@ -100,6 +103,21 @@ Some authors want to keep their full paper unpublished, often because they plan 
 Add `abstractOnly: true` to the top part of the article, leave out `pdf`, and leave the part below the second line of three dashes empty.
 
 **Never upload the full paper, its figures, or its PDF to this project.** Anyone can see every file here, so uploading them would publish them. The site does not build if an abstract only article has a text or a PDF in its file, but it cannot notice files you upload and do not use.
+
+### Articles that were published before
+
+We accept work that already appeared in another journal, as long as the authors still have the right to share it. Ask them to check their agreement with that journal before you put the article online.
+
+Then add these lines to the top part of the article. Leave out the link if the original is not online.
+
+```yaml
+previouslyPublishedIn:
+  journal: "Name of the Journal"
+  year: 2025
+  link: "https://example.com/the-original-article"
+```
+
+The article page then says where and when the work first appeared, with a link, and the article is labeled **Also published elsewhere**.
 
 ### Writing the text
 
@@ -197,7 +215,7 @@ A red X on the **Actions** tab means the newest change did not go online. The li
 | `articleNumber` and `This is missing` | Number the articles in the issue 1, 2, 3 and so on. |
 | `both have articleNumber` | Two articles in the same issue have the same number. Change the newer one. |
 | `is not a date the site can read` | Write dates like `2027-01-29`, without quotation marks. |
-| `Nested mappings are not allowed` | Some text has a colon in it and needs quotation marks: `title: "Sleep: a short review"` |
+| `Nested mappings are not allowed` | Some text has a colon in it and needs quotation marks: `title: "Sleep: a short review"`. Or a line starts with an extra space, often after removing a `#` from the template. |
 | `Missing closing "quote` | A quotation mark is missing at the start or end of the text. |
 | `has a typing mistake` | Look at the line in the message. Usually it is a missing quotation mark or a wrong number of spaces at the start of a line. |
 | `is abstract only` | The article has `abstractOnly: true`, but also a text or a PDF. Delete them, and delete the PDF from `content/pdfs`. |
@@ -243,7 +261,7 @@ You never have to type the website's address into a file. GitHub fills it in.
 - [ ] Fill in the two placeholders in `content/settings.yaml`: `[GOOGLE FORM LINK]` and `[DEADLINE]`. Check the journal name too.
 - [ ] Replace the sample topics under `callTopics` in `content/settings.yaml`.
 - [ ] Confirm the `reviewStatement` in `content/settings.yaml`.
-- [ ] Make sure the form asks whether to publish the full paper or the abstract only.
+- [ ] Make sure the form asks whether to publish the full paper or the abstract only, and where the work was published before.
 - [ ] Settle every item in `BOARD_DECISIONS.md`.
 - [ ] Replace the sample people in `content/board.yaml`.
 - [ ] Delete the samples (see below).

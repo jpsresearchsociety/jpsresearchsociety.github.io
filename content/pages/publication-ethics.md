@@ -14,9 +14,13 @@ Every author must have done a real part of the work, and everyone who did should
 
 ## Prior publication
 
-We do not accept papers that are already published in another journal or currently under review at one. These do not count as publishing: science fair presentations and posters, competition entries, class assignments, and preprints.
+You can submit research that has already been published somewhere else, as long as you still have the right to share it. Some journals keep the copyright to what they publish, so check your agreement with them first.
 
-Authors keep the copyright to their work. If you also plan to submit to another journal, read [Planning to submit elsewhere too?](/for-authors/#planning-to-submit-elsewhere-too) first.
+You can also submit research that is under review at another journal. Many journals do not allow this, so check their rules first.
+
+If your work was published before, tell us where, and we will credit the original publication on your article page.
+
+Publishing with us does not change who holds the copyright. If you plan to submit to another journal later, read [Planning to submit elsewhere too?](/for-authors/#planning-to-submit-elsewhere-too) first.
 
 ## Studies with people, animals, or health risks
 

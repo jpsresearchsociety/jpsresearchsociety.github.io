@@ -60,7 +60,7 @@ keywords:
 dateReceived: 2026-10-01
 datePublished: 2026-12-01
 
-# OPTIONAL. Remove the # at the start of a line to use it.
+# OPTIONAL. To use a line, remove the # at its start and the one space after it.
 
 # One mentor or advisor.
 # mentor: "Dr. First Last"
@@ -74,6 +74,14 @@ datePublished: 2026-12-01
 # three dashes, and never upload the full paper or its PDF, because anyone can see
 # the files of this project.
 # abstractOnly: true
+
+# Previously published in: the work already appeared in another journal. The
+# website then credits the original. Use all four lines, and keep the two spaces
+# at the start of the last three. If the original is not online, leave out the link.
+# previouslyPublishedIn:
+#   journal: "Name of the Journal"
+#   year: 2025
+#   link: "https://example.com/the-original-article"
 
 # Shows the article on the home page while its issue is the newest.
 # featured: true

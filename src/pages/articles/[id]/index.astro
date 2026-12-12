@@ -37,6 +37,7 @@ const {
   datePublished,
   mentor,
   pdf,
+  previouslyPublishedIn: original,
 } = article.data;
 const { Content, headings } = await render(article);
 
@@ -78,6 +79,7 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
         </p>
         <p class="kind">
           <a class="label" href={typeUrl(articleType)} data-pagefind-filter="type">{articleType}</a>
+          {original && <span data-pagefind-ignore>Also published elsewhere</span>}
           <span data-pagefind-ignore>{issue ? <a href={issue.url}>{place}</a> : place}</span>
         </p>
         <h1 data-pagefind-meta="title">{title}</h1>
@@ -109,8 +111,15 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
           }
         </dl>
         {
+          original && (
+            <p class="note" data-pagefind-ignore>
+              Originally published in <cite>{original.link ? <a href={original.link}>{original.journal}</a> : original.journal}</cite>, {original.year}.
+            </p>
+          )
+        }
+        {
           abstractOnly && (
-            <p class="abstract-only" data-pagefind-ignore>
+            <p class="note" data-pagefind-ignore>
               <strong>Abstract only.</strong> The full paper is not published in this journal.
             </p>
           )
@@ -232,7 +241,7 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     text-decoration: underline;
   }
 
-  .kind a.label {
+  .kind > * {
     margin-right: 0.85rem;
   }
 
@@ -286,8 +295,12 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     font-size: 0.95rem;
   }
 
-  .abstract-only {
+  .note {
     margin-bottom: 1.25rem;
+  }
+
+  .note:has(+ .note) {
+    margin-bottom: 0.4rem;
   }
 
   .layout {

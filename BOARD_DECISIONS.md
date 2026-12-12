@@ -91,14 +91,24 @@ Page: `/for-authors/`. File: `content/pages/for-authors.md`
 
   > You can submit alone or as a group. Every author must be a JPS student who did a real part of the work.
 
-- [ ] **16.** Under "Who can submit":
+- [ ] **16.** Under "Who can submit", work that was published before:
 
-  > We do not accept papers that are already published in another journal or currently under review at one. These do not count as publishing: science fair presentations and posters, competition entries, class assignments, and preprints.
+  > * You can submit research that has already been published somewhere else, as long as you still have the right to share it. Some journals keep the copyright to what they publish, so check your agreement with them first.
+  > * You can also submit research that is under review at another journal. Many journals do not allow this, so check their rules first.
+  > * If your work was published before, tell us where, and we will credit the original publication on your article page.
 
-  This wording is new. The same rule is on Publication Ethics under "Prior publication". These parts were added with it:
+  Changed on December 12, 2026. Until then, the rule was that we did not accept papers that were already published in another journal or under review at one.
 
-  > **Planning to submit elsewhere too?**
-  >
+  Publication Ethics says the same under "Prior publication", and adds:
+
+  > Publishing with us does not change who holds the copyright. If you plan to submit to another journal later, read Planning to submit elsewhere too? first.
+
+  Under "Checklist before you submit":
+
+  > If this work was published before, I have permission to republish it and I've listed where it first appeared.
+
+  Under "Planning to submit elsewhere too?":
+
   > You keep the copyright to your work. The journal only gets permission to publish it.
   >
   > Some journals do not accept research that has already been published anywhere, including in a school journal. Check the policy of the journal you have in mind before you submit to us.
@@ -184,10 +194,22 @@ Page: `/submit/`. File: `content/pages/submit.md`
   >
   > Send us the full paper either way, so that our reviewers can read it.
 
+- [ ] **31.** Under "If your work was published before" (new):
+
+  > You can submit work that has already been published somewhere else, or that is under review at another journal. Read Who can submit first, because you need the right to share it.
+  >
+  > If it was published before, fill in **Previously published in** in the submission form:
+  >
+  > * The name of the journal
+  > * The year it was published
+  > * A link to the original, if it is online
+  >
+  > We will credit the original publication on your article page.
+
 ## Every page
 
 File: `content/settings.yaml`, the line `reviewStatement`
 
-- [ ] **31.** In the footer of every page, and beside every article:
+- [ ] **32.** In the footer of every page, and beside every article:
 
   > Articles are reviewed by student editors and a faculty advisor.

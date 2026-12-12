@@ -18,3 +18,15 @@ Pick one of these in the submission form.
 * **Abstract only.** We publish just your title, authors, and abstract, and your full paper stays unpublished. This can help if you plan to submit it to another journal. See [Planning to submit elsewhere too?](/for-authors/#planning-to-submit-elsewhere-too)
 
 Send us the full paper either way, so that our reviewers can read it.
+
+## If your work was published before
+
+You can submit work that has already been published somewhere else, or that is under review at another journal. Read [Who can submit](/for-authors/#who-can-submit) first, because you need the right to share it.
+
+If it was published before, fill in **Previously published in** in the submission form:
+
+* The name of the journal
+* The year it was published
+* A link to the original, if it is online
+
+We will credit the original publication on your article page.

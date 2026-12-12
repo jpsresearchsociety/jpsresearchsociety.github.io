@@ -114,6 +114,27 @@ const articles = defineCollection({
           })
           .optional(),
         abstractOnly: z.boolean({ error: 'This must be true or false, without quotation marks.' }).default(false),
+        previouslyPublishedIn: z
+          .strictObject(
+            {
+              journal: text('the name of the journal it first appeared in'),
+              year: z
+                .int({ error: 'This must be the year it was first published, like 2025, without quotation marks.' })
+                .min(1900, 'This must be a year with four digits, like 2025.'),
+              link: z
+                .url({
+                  protocol: /^https?$/,
+                  error: 'This must be a full web address that starts with https://. If there is none, delete the line.',
+                })
+                .optional(),
+            },
+            {
+              error: (issue) =>
+                onlyKnownFields().error(issue) ??
+                'This needs a journal and a year on the lines below it, each starting with two spaces. See templates/new-article.md.',
+            },
+          )
+          .optional(),
         featured: z.boolean({ error: 'This must be true or false, without quotation marks.' }).default(false),
       },
       onlyKnownFields(),
@@ -122,6 +143,14 @@ const articles = defineCollection({
       path: ['datePublished'],
       error: 'This is earlier than dateReceived. Check both dates.',
     })
+    .refine(
+      ({ previouslyPublishedIn, datePublished }) =>
+        !previouslyPublishedIn || previouslyPublishedIn.year <= datePublished.getUTCFullYear(),
+      {
+        path: ['previouslyPublishedIn', 'year'],
+        error: 'This is later than datePublished. Write the year the article first appeared somewhere else.',
+      },
+    )
     .refine((article) => !(article.abstractOnly && article.pdf), {
       path: ['pdf'],
       error:

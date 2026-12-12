@@ -20,10 +20,14 @@ keywords:
   - probability
 dateReceived: 2026-09-21
 datePublished: 2026-12-01
+previouslyPublishedIn:
+  journal: "Sample Science Journal"
+  year: 2025
+  link: "https://example.com/"
 featured: true
 ---
 
-> This is a sample article. It shows the layout of a review, and its references are made up.
+> This is a sample article. It shows the layout of a review. Its references are made up, and so is the journal it first appeared in.
 
 ## Introduction
 

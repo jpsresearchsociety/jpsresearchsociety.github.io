@@ -18,7 +18,8 @@ interface Props {
 }
 
 const { article, heading: Heading = 'h3', showField = false, showAbstract = false, eager = false } = Astro.props;
-const { title, authors, field, articleType, abstract, abstractOnly, datePublished } = article.data;
+const { title, authors, field, articleType, abstract, abstractOnly, datePublished, previouslyPublishedIn } =
+  article.data;
 const figure = await firstFigure(article);
 const subject = slugify(field);
 const loading = eager ? 'eager' : 'lazy';
@@ -47,6 +48,7 @@ const loading = eager ? 'eager' : 'lazy';
       <time datetime={isoDate(datePublished)}>{formatDate(datePublished)}</time>
       {article.data.issue === 'in press' && <span>In press</span>}
       {abstractOnly && <span>Abstract only</span>}
+      {previouslyPublishedIn && <span>Also published elsewhere</span>}
     </p>
     <Heading class="title"><a href={articleUrl(article)}>{title}</a></Heading>
     <p class="authors">{authors.map((author) => author.name).join(', ')}</p>

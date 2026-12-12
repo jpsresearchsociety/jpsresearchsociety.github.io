@@ -11,7 +11,9 @@ Any student at John P. Stevens High School, in grades 9 to 12, can submit. You d
 * You can submit alone or as a group. Every author must be a JPS student who did a real part of the work.
 * Teachers, parents, and outside mentors are not listed as authors. You can name one mentor, who will be shown on the article page.
 * You can submit work you did for a class, a science fair, or a summer program, as long as that program allows you to publish it.
-* We do not accept papers that are already published in another journal or currently under review at one. These do not count as publishing: science fair presentations and posters, competition entries, class assignments, and preprints.
+* You can submit research that has already been published somewhere else, as long as you still have the right to share it. Some journals keep the copyright to what they publish, so check your agreement with them first.
+* You can also submit research that is under review at another journal. Many journals do not allow this, so check their rules first.
+* If your work was published before, tell us where, and we will credit the original publication on your article page.
 
 ## What we publish
 
@@ -56,6 +58,7 @@ Tick these off as you go. Your ticks are not saved or sent anywhere.
 - [ ] I included a note about any AI tools I used.
 - [ ] I have approval for any work with people or animals.
 - [ ] There are no emails, ID numbers, or other private details in the file.
+- [ ] If this work was published before, I have permission to republish it and I've listed where it first appeared.
 - [ ] Every author has read the final version and agrees to submit it.
 - [ ] Each author has permission from a parent or guardian to publish their name and grade.
 
