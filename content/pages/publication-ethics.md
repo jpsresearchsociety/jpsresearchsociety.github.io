@@ -1,20 +1,26 @@
 ---
 title: "Publication Ethics"
-description: "The journal's rules on honest research, studies with people or animals, AI tools, and correcting mistakes."
+description: "The journal's rules on honest research, prior publication, studies with people or animals, AI tools, and correcting mistakes."
 intro: "The rules that authors, reviewers, and editors agree to follow."
 ---
 
 ## Academic integrity
 
-By submitting, you confirm that the work is your own, the data are real, and every source is cited. We do not accept plagiarism, invented or altered data, or papers written by someone else. If we find a serious problem, we will decline the paper. If it is already published, we will correct it or take it down. [BOARD TO CONFIRM]
+By submitting, you confirm that the work is your own, the data are real, and every source is cited. We do not accept plagiarism, invented or altered data, or papers written by someone else. If we find a serious problem, we will decline the paper. If it is already published, we will correct it or take it down.
 
 ## Who counts as an author
 
-Every author must have done a real part of the work, and everyone who did should be listed. Teachers, parents, and outside mentors are not listed as authors, but you can name one mentor. [BOARD TO CONFIRM]
+Every author must have done a real part of the work, and everyone who did should be listed. Teachers, parents, and outside mentors are not listed as authors, but you can name one mentor.
+
+## Prior publication
+
+We do not accept papers that are already published in another journal or currently under review at one. These do not count as publishing: science fair presentations and posters, competition entries, class assignments, and preprints.
+
+Authors keep the copyright to their work. If you also plan to submit to another journal, read [Planning to submit elsewhere too?](/for-authors/#planning-to-submit-elsewhere-too) first.
 
 ## Studies with people, animals, or health risks
 
-If your project included people (even a short survey), animals, or anything that could cause harm, you need approval from an adult reviewer or a review board **before** you collect data. Tell us who approved it. Never include names or details that could identify someone who took part. [BOARD TO CONFIRM]
+If your project included people (even a short survey), animals, or anything that could cause harm, you need approval from an adult reviewer or a review board **before** you collect data. Tell us who approved it. Never include names or details that could identify someone who took part.
 
 ## Using AI tools
 
@@ -23,15 +29,13 @@ If your project included people (even a short survey), animals, or anything that
 * **Always your responsibility:** AI tools make mistakes and invent sources. Open and read every source you cite.
 * AI tools cannot be listed as authors.
 
-[BOARD TO CONFIRM]
-
 ## Conflicts of interest
 
-Reviewers and editors step aside when a paper is by a close friend, a family member, or themselves. Authors tell us about anything that could affect how their results are read, such as help or funding from a company. [BOARD TO CONFIRM]
+Reviewers and editors step aside when a paper is by a close friend, a family member, or themselves. Authors tell us about anything that could affect how their results are read, such as help or funding from a company.
 
 ## Corrections
 
-If you find a mistake in an article, tell us through the [Contact](/contact/) page. We fix small errors and add a note to the article that says what changed. If a mistake changes the conclusions, we may take the article down. [BOARD TO CONFIRM]
+If you find a mistake in an article, tell us through the [Contact](/contact/) page. We fix small errors and add a note to the article that says what changed. If a mistake changes the conclusions, we may take the article down.
 
 ## Privacy
 

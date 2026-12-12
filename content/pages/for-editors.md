@@ -4,7 +4,7 @@ description: "How the student editors of the journal guide a paper from submissi
 intro: "Editors guide each paper from the day it arrives to the day it is published."
 ---
 
-This page is a draft. The editorial board still has to confirm it. [BOARD TO CONFIRM]
+This page is a draft. The editorial board still has to confirm it.
 
 ## What editors do
 
@@ -16,21 +16,21 @@ This page is a draft. The editorial board still has to confirm it. [BOARD TO CON
 
 ## When a paper arrives
 
-1. Confirm that you received it, within a few days. [BOARD TO CONFIRM]
+1. Confirm that you received it, within a few days.
 2. Check that it is complete, fits an article type, and has any approval it needs for work with people or animals.
 3. Look for copied text and for sources that do not exist.
 4. Remove the authors' names from the copy that goes to reviewers.
-5. Ask at least two reviewers who do not know whose paper it is. [BOARD TO CONFIRM]
+5. Ask at least two reviewers who do not know whose paper it is.
 
 ## Making a decision
 
-Read every comment yourself before you decide. If the reviewers disagree, ask another reviewer or talk to the faculty advisor. Always explain the decision in writing, and be kind about it. [BOARD TO CONFIRM]
+Read every comment yourself before you decide. If the reviewers disagree, ask another reviewer or talk to the faculty advisor. Always explain the decision in writing, and be kind about it.
 
 ## Before you publish
 
-- [ ] The faculty advisor has approved the paper. [BOARD TO CONFIRM]
+- [ ] The faculty advisor has approved the paper.
 - [ ] Every author has seen the final version.
-- [ ] Each author has permission from a parent or guardian to publish their name and grade. [BOARD TO CONFIRM]
+- [ ] Each author has permission from a parent or guardian to publish their name and grade.
 - [ ] The files contain no emails, ID numbers, or faces without permission.
 - [ ] Every figure has a caption and a description for people who cannot see it.
 

@@ -299,15 +299,6 @@ a:hover {
   accent-color: var(--navy);
 }
 
-.to-confirm {
-  padding: 0.1em 0.4em;
-  border-radius: 3px;
-  background: var(--highlight);
-  color: var(--on-highlight);
-  font: 600 0.75em/1.4 var(--sans);
-  white-space: nowrap;
-}
-
 /* ---------- Figures, tables and equations ---------- */
 
 .prose figure,

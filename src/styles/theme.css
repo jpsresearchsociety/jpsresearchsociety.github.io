@@ -34,8 +34,6 @@
   --link: #1c4480;
   --line: #dde0e5;
   --line-strong: #878f9b;
-  --highlight: #ffe9a8; /* behind [BOARD TO CONFIRM] */
-  --on-highlight: #3d2f00;
 
   /* ---------- Subjects ----------
      The color behind the drawn pictures. The name after "--subject-" is the

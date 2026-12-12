@@ -68,6 +68,13 @@ datePublished: 2026-12-01
 # A PDF. Upload it to content/pdfs first, then write its exact file name.
 # pdf: "water-quality-edison.pdf"
 
+# Abstract only: the authors want to keep their full paper unpublished. The
+# website then shows the title, authors, abstract, and keywords, and a note that
+# the full paper is not published. Delete everything below the second line of
+# three dashes, and never upload the full paper or its PDF, because anyone can see
+# the files of this project.
+# abstractOnly: true
+
 # Shows the article on the home page while its issue is the newest.
 # featured: true
 ---

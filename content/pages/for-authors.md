@@ -8,10 +8,10 @@ intro: "We welcome work from every grade and every field. Read this page first, 
 
 Any student at John P. Stevens High School, in grades 9 to 12, can submit. You do not have to be a member of the JPS Research Society.
 
-* You can submit alone or as a group. Every author must be a JPS student who did a real part of the work. [BOARD TO CONFIRM]
+* You can submit alone or as a group. Every author must be a JPS student who did a real part of the work.
 * Teachers, parents, and outside mentors are not listed as authors. You can name one mentor, who will be shown on the article page.
 * You can submit work you did for a class, a science fair, or a summer program, as long as that program allows you to publish it.
-* Your paper cannot already be published in another journal or be under review at one. [BOARD TO CONFIRM]
+* We do not accept papers that are already published in another journal or currently under review at one. These do not count as publishing: science fair presentations and posters, competition entries, class assignments, and preprints.
 
 ## What we publish
 
@@ -21,7 +21,7 @@ Any student at John P. Stevens High School, in grades 9 to 12, can submit. You d
 | Review Article | A summary and evaluation of what published studies say about one question | 1,500 to 4,000 |
 | Research Brief | A short report, such as a small experiment, a new method, or early results | 500 to 1,500 |
 
-Word counts cover the main text. They do not include the abstract, tables, captions, or references. [BOARD TO CONFIRM]
+Word counts cover the main text. They do not include the abstract, tables, captions, or references.
 
 ## How to format your paper
 
@@ -37,6 +37,14 @@ Word counts cover the main text. They do not include the abstract, tables, capti
 
 Read [Publication Ethics](/publication-ethics/) before you collect any data. It covers honest research, studies with people or animals, and what you can and cannot use AI tools for. The [Review Process](/review-process/) page explains what happens after you submit.
 
+## Planning to submit elsewhere too?
+
+You keep the copyright to your work. The journal only gets permission to publish it.
+
+Some journals do not accept research that has already been published anywhere, including in a school journal. Check the policy of the journal you have in mind before you submit to us.
+
+If you want to keep your full paper unpublished, choose our **Abstract only** option on the [Submit](/submit/) page. We will publish just your title, authors, and abstract.
+
 ## Checklist before you submit
 
 Tick these off as you go. Your ticks are not saved or sent anywhere.
@@ -49,7 +57,7 @@ Tick these off as you go. Your ticks are not saved or sent anywhere.
 - [ ] I have approval for any work with people or animals.
 - [ ] There are no emails, ID numbers, or other private details in the file.
 - [ ] Every author has read the final version and agrees to submit it.
-- [ ] Each author has permission from a parent or guardian to publish their name and grade. [BOARD TO CONFIRM]
+- [ ] Each author has permission from a parent or guardian to publish their name and grade.
 
 ## Ready?
 

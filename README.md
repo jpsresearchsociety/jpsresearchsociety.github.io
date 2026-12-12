@@ -30,6 +30,7 @@ This folder is the whole website. You do not need to know how to code to run it.
 | `content/images/` | Figures, covers, and board photos |
 | `content/pdfs/` | Article PDFs |
 | `templates/` | Files to copy when you add an article or issue |
+| `BOARD_DECISIONS.md` | Wording on the website that the editorial board still has to approve |
 | `src/`, `public/`, and the rest | The code. You can leave these alone. |
 
 ## Two rules about privacy
@@ -58,6 +59,8 @@ If the website still looks old after a green check, reload the page.
 Open `content/settings.yaml` and edit it as described above. Every setting has a note explaining it. Change only the part after the colon, and keep the quotation marks.
 
 For the form link, open the form the way a student would see it and copy the full address from the top of the browser. It should start with `https://docs.google.com/forms/d/e/` and have `viewform` in it. Short `forms.gle` links do not work here.
+
+The Submit page tells authors to choose between **Full paper** and **Abstract only** in the form, so the form needs a question for that.
 
 If your form asks people to **upload a file**, Google does not let it be filled out inside another website, and people have to sign in to a Google account. The button that opens the form in a new tab still works.
 
@@ -89,6 +92,14 @@ The small picture next to the article in lists is its first figure. If it has no
 ### Articles in press
 
 If an article is finished before its issue is, you can put it online early. Write `issue: in press` and leave out `articleNumber`. It shows up on the **Articles in Press** page. When the issue is ready, change the line to the issue's name, like `issue: volume-1-issue-2`, and add its `articleNumber`.
+
+### Abstract only articles
+
+Some authors want to keep their full paper unpublished, often because they plan to submit it to another journal. They can choose **Abstract only**. The website then shows the title, authors, abstract, and keywords, with a note that the full paper is not published.
+
+Add `abstractOnly: true` to the top part of the article, leave out `pdf`, and leave the part below the second line of three dashes empty.
+
+**Never upload the full paper, its figures, or its PDF to this project.** Anyone can see every file here, so uploading them would publish them. The site does not build if an abstract only article has a text or a PDF in its file, but it cannot notice files you upload and do not use.
 
 ### Writing the text
 
@@ -154,7 +165,7 @@ Remember to update grades every September. The faculty advisor's name is in `con
 
 The text of the pages is in `content/pages`. The file name matches the web address, so `for-authors.md` is the page `/for-authors/`. Edit them like any other file.
 
-Search these files for **[BOARD TO CONFIRM]**. It marks rules the editorial board still has to decide on, and the website highlights it in yellow. Once the board agrees, fix the text if needed and delete the mark.
+The editorial board has not approved all of this text yet. `BOARD_DECISIONS.md` lists every item that is waiting, with its page and wording. Once the board agrees on an item, fix the text if needed and tick the item there.
 
 **To add a page,** make a new file in `content/pages`, like `dress-code.md`. Copy the top part of another page (the title, description, and intro) and write the text below it. To show it in the menu, add a line for it in `src/lib/menu.ts`, next to the others.
 
@@ -189,6 +200,7 @@ A red X on the **Actions** tab means the newest change did not go online. The li
 | `Nested mappings are not allowed` | Some text has a colon in it and needs quotation marks: `title: "Sleep: a short review"` |
 | `Missing closing "quote` | A quotation mark is missing at the start or end of the text. |
 | `has a typing mistake` | Look at the line in the message. Usually it is a missing quotation mark or a wrong number of spaces at the start of a line. |
+| `is abstract only` | The article has `abstractOnly: true`, but also a text or a PDF. Delete them, and delete the PDF from `content/pdfs`. |
 | `is not in the content/pdfs folder` | Upload the PDF, or fix its name. Capital letters count. |
 | `Could not find requested image` | The image is not in `content/images`, or its name is spelled differently. Capital letters count. |
 | `has no description` | Write what the image shows between the square brackets: `![Here](../images/file.png)` |
@@ -231,7 +243,8 @@ You never have to type the website's address into a file. GitHub fills it in.
 - [ ] Fill in the two placeholders in `content/settings.yaml`: `[GOOGLE FORM LINK]` and `[DEADLINE]`. Check the journal name too.
 - [ ] Replace the sample topics under `callTopics` in `content/settings.yaml`.
 - [ ] Confirm the `reviewStatement` in `content/settings.yaml`.
-- [ ] Settle every `[BOARD TO CONFIRM]` in `content/pages`.
+- [ ] Make sure the form asks whether to publish the full paper or the abstract only.
+- [ ] Settle every item in `BOARD_DECISIONS.md`.
 - [ ] Replace the sample people in `content/board.yaml`.
 - [ ] Delete the samples (see below).
 - [ ] Give at least two people, including the faculty advisor, the **Owner** role in the organization, so the club never loses access when someone graduates.
@@ -240,7 +253,7 @@ You never have to type the website's address into a file. GitHub fills it in.
 
 To delete a file on GitHub, open it, click the **...** menu at the top right, and choose **Delete file**. Delete them in this order:
 
-1. The three articles in `content/articles` whose names start with `sample-`
+1. The four articles in `content/articles` whose names start with `sample-`
 2. `content/images/sample-seedling-growth.png`
 3. `content/pdfs/sample-light-color-and-seedlings.pdf`
 4. `content/issues/volume-1-issue-1.md`, or keep it and replace its text with your real first issue

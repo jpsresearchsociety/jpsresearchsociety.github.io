@@ -6,12 +6,11 @@
 //  * Wide tables scroll sideways on phones instead of breaking the page.
 //  * Everything under a "References" heading gets a hanging indent.
 //  * "- [ ] something" becomes a checklist people can tick.
-//  * [BOARD TO CONFIRM] is highlighted so nobody forgets it.
 //  * Notes written <!-- like this --> are removed.
 //
 // It also stops the build if an image has no description (needed by people who
-// use screen readers), if an equation cannot be read, or if an article contains
-// an email address (privacy).
+// use screen readers), if an equation cannot be read, if an article contains an
+// email address (privacy), or if an "abstract only" article has its full text.
 
 const isElement = (node, ...tags) => node?.type === 'element' && tags.includes(node.tagName);
 const isBlank = (node) => node?.type === 'text' && !node.value.trim();
@@ -117,23 +116,20 @@ function makeChecklist(item) {
   ];
 }
 
-function highlightNotes(parent) {
-  parent.children = parent.children.flatMap((child) => {
-    if (child.type !== 'text' || !child.value.includes('[BOARD TO CONFIRM]')) return child;
-    return child.value.split(/(\[BOARD TO CONFIRM\])/).map((value) =>
-      value === '[BOARD TO CONFIRM]'
-        ? element('mark', { className: ['to-confirm'] }, [{ type: 'text', value }])
-        : { type: 'text', value },
-    );
-  });
-}
-
 export default function rehypeJournal() {
   return (tree, file) => {
     const path = decodeURIComponent(String(file.path ?? ''));
     const name = path.replace(/^.*\/content\//, 'content/');
 
+    tree.children = tree.children.filter((node) => !isNote(node));
+
     if (name.startsWith('content/articles/')) {
+      if (file.data.astro?.frontmatter?.abstractOnly === true && !tree.children.every(isBlank)) {
+        throw new Error(
+          `${name} is abstract only, but it has text below the second line of three dashes. ` +
+            'Delete that text. Anyone can see the files of this project, so the full paper must not be in them.',
+        );
+      }
       const email = textOf(tree).match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
       if (email) {
         throw new Error(
@@ -159,10 +155,9 @@ export default function rehypeJournal() {
         node.properties.tabIndex = 0; // Lets keyboard users scroll a wide equation on a small screen.
       }
       if (isElement(node, 'li') && node.properties.className?.includes('task-list-item')) makeChecklist(node);
-      if (node.children && !isElement(node, 'code', 'pre', 'mark')) highlightNotes(node);
     });
 
-    tree.children = groupFiguresAndTables(tree.children.filter((node) => !isNote(node)));
+    tree.children = groupFiguresAndTables(tree.children);
     markReferences(tree.children);
   };
 }

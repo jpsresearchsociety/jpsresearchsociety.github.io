@@ -4,18 +4,18 @@ description: "How students can review papers for the journal, and how to write h
 intro: "Reviewers help other students make their papers better. You do not need to be an expert to do this well."
 ---
 
-This page is a draft. The editorial board still has to confirm it. [BOARD TO CONFIRM]
+This page is a draft. The editorial board still has to confirm it.
 
 ## Who can review
 
-Any JPS student in grades 9 to 12 can ask to become a reviewer. An editor explains the steps before your first paper. [BOARD TO CONFIRM]
+Any JPS student in grades 9 to 12 can ask to become a reviewer. An editor explains the steps before your first paper.
 
 ## What you agree to
 
 * **Keep it private.** Do not share a paper or talk about it outside the review.
 * **Be fair.** If you know who wrote the paper, or you worked on it, tell the editor and step aside.
-* **Be on time.** Plan for about 3 weeks. If you need longer, tell the editor early. [BOARD TO CONFIRM]
-* **Do not paste papers into AI tools.** The paper belongs to its authors and is not public yet. [BOARD TO CONFIRM]
+* **Be on time.** Plan for about 3 weeks. If you need longer, tell the editor early.
+* **Do not paste papers into AI tools.** The paper belongs to its authors and is not public yet.
 
 ## Questions to ask as you read
 
@@ -36,7 +36,7 @@ Any JPS student in grades 9 to 12 can ask to become a reviewer. An editor explai
 
 ## How to finish a review
 
-End with one of these three suggestions. The editor makes the decision. [BOARD TO CONFIRM]
+End with one of these three suggestions. The editor makes the decision.
 
 * **Accept.** The paper is ready, or needs only tiny fixes.
 * **Ask for changes.** The paper is promising, but some points need work first.

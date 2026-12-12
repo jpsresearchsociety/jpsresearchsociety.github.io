@@ -39,18 +39,21 @@ function journalAuthors(authors: Author[]) {
 }
 
 const endWithPeriod = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
+/** Says so when only the abstract is published, so nobody looks for a full paper. */
+const citedTitle = ({ title, abstractOnly }: Article['data']) =>
+  abstractOnly ? `${title} [Abstract].` : endWithPeriod(title);
 
 /** Pieces of a citation. The ones marked italic are in italics on the page. */
 export type Citation = { text: string; italic?: boolean }[];
 
 /** Authors. Title. Journal. Year;Volume(Issue):Article number. */
 export function journalCitation({ article, issue }: Listed): Citation {
-  const { authors, title, datePublished, articleNumber } = article.data;
+  const { authors, datePublished, articleNumber } = article.data;
   const place = issue
     ? `${datePublished.getUTCFullYear()};${issue.entry.data.volume}(${issue.entry.data.issue}):${articleNumber}.`
     : `Published online ${formatDate(datePublished)}.`;
   return [
-    { text: `${endWithPeriod(journalAuthors(authors))} ${endWithPeriod(title)} ` },
+    { text: `${endWithPeriod(journalAuthors(authors))} ${citedTitle(article.data)} ` },
     { text: shortName, italic: true },
     { text: `. ${place}` },
   ];
@@ -58,8 +61,8 @@ export function journalCitation({ article, issue }: Listed): Citation {
 
 /** APA style, 7th edition. */
 export function apaCitation({ article, issue }: Listed, url: string): Citation {
-  const { authors, title, datePublished, articleNumber } = article.data;
-  const lead = `${endWithPeriod(apaAuthors(authors))} (${datePublished.getUTCFullYear()}). ${endWithPeriod(title)} `;
+  const { authors, datePublished, articleNumber } = article.data;
+  const lead = `${endWithPeriod(apaAuthors(authors))} (${datePublished.getUTCFullYear()}). ${citedTitle(article.data)} `;
   if (!issue) {
     return [
       { text: lead },

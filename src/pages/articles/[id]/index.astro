@@ -31,6 +31,7 @@ const {
   articleType,
   articleNumber,
   abstract,
+  abstractOnly,
   keywords,
   dateReceived,
   datePublished,
@@ -107,6 +108,13 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
             )
           }
         </dl>
+        {
+          abstractOnly && (
+            <p class="abstract-only" data-pagefind-ignore>
+              <strong>Abstract only.</strong> The full paper is not published in this journal.
+            </p>
+          )
+        }
         <div class="button-row" data-pagefind-ignore>
           {
             pdf && (
@@ -146,9 +154,13 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
           )
         }
 
-        <div class="prose body">
-          <Content />
-        </div>
+        {
+          !abstractOnly && (
+            <div class="prose body">
+              <Content />
+            </div>
+          )
+        }
 
         <div data-pagefind-ignore>
           <CitationBox article={article} issue={issue} url={pageUrl} />
@@ -272,6 +284,10 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     gap: 0.6rem 2.25rem;
     margin-block: 1.4rem 1.75rem;
     font-size: 0.95rem;
+  }
+
+  .abstract-only {
+    margin-bottom: 1.25rem;
   }
 
   .layout {

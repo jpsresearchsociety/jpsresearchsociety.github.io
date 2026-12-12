@@ -41,7 +41,8 @@ mission: >-
   biology to the social sciences. Our goal is to give careful student work a
   place where anyone can read it, cite it, and build on it.
 
-# BOARD TO CONFIRM. Shown at the bottom of every page and beside every article.
+# Shown at the bottom of every page and beside every article. The board still has to
+# approve it, see BOARD_DECISIONS.md.
 # It must match what you really do. Do not write "peer reviewed" unless the
 # Review Process page (content/pages/review-process.md) describes a real one.
 reviewStatement: "Articles are reviewed by student editors and a faculty advisor."

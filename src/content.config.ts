@@ -113,6 +113,7 @@ const articles = defineCollection({
               `"${issue.input}" is not in the content/pdfs folder. Upload it there, or check the spelling. Capital letters count.`,
           })
           .optional(),
+        abstractOnly: z.boolean({ error: 'This must be true or false, without quotation marks.' }).default(false),
         featured: z.boolean({ error: 'This must be true or false, without quotation marks.' }).default(false),
       },
       onlyKnownFields(),
@@ -120,6 +121,12 @@ const articles = defineCollection({
     .refine((article) => article.datePublished >= article.dateReceived, {
       path: ['datePublished'],
       error: 'This is earlier than dateReceived. Check both dates.',
+    })
+    .refine((article) => !(article.abstractOnly && article.pdf), {
+      path: ['pdf'],
+      error:
+        'This article is abstract only, so it cannot have a PDF. Delete this line, and delete the PDF from content/pdfs, ' +
+        'because anyone can see the files of this project.',
     })
     .refine((article) => article.issue === inPress || article.articleNumber, {
       path: ['articleNumber'],

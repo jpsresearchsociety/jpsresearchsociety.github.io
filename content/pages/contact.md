@@ -24,7 +24,7 @@ Yes. A careful study with an unexpected result is still useful, and we judge the
 
 ### How long does review take?
 
-Plan for about 6 weeks from submission to a final decision. The [Review Process](/review-process/) page lists each step. [BOARD TO CONFIRM]
+Plan for about 6 weeks from submission to a final decision. The [Review Process](/review-process/) page lists each step.
 
 ### Can I cite an article from this journal?
 

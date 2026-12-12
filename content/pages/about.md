@@ -25,6 +25,6 @@ There are several ways to take part, and none of them need experience.
 * **Write.** Send us your own research. Start with the page [For Authors](/for-authors/).
 * **Review.** Read papers by other students and help them improve. See the page [For Reviewers](/for-reviewers/).
 * **Edit and design.** Help with editing, page layout, and this website.
-* **Join the club.** Come to a JPS Research Society meeting. [BOARD TO CONFIRM]
+* **Join the club.** Come to a JPS Research Society meeting.
 
 To get started, write to us through the [Contact](/contact/) page.
