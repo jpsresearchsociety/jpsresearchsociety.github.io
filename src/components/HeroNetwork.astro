@@ -1,0 +1,63 @@
+---
+// The network of points behind the title on the home page. It is drawn in code,
+// and it is always the same drawing. Change the word in randomFrom() for a new one.
+import { network, randomFrom } from '../lib/patterns';
+
+const WIDTH = 1440;
+const HEIGHT = 620;
+const random = randomFrom('network');
+// More points toward the right, where they do not sit behind the words.
+const towardRight = ({ x }: { x: number }) => 0.25 + (x / WIDTH) ** 1.5;
+
+const layers = [
+  { count: 150, size: [1, 2.2], opacity: 0.35, width: 0.6 },
+  { count: 62, size: [2, 6.5], opacity: 0.85, width: 1 },
+].map(({ count, size: [small, large], ...layer }) => {
+  const { points, links } = network(random, WIDTH, HEIGHT, count, towardRight);
+  return {
+    ...layer,
+    lines: links.map(([a, b]) => `M${Math.round(a.x)} ${Math.round(a.y)}L${Math.round(b.x)} ${Math.round(b.y)}`).join(''),
+    dots: points.map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y), r: +(small + random() ** 2 * (large - small)).toFixed(1) })),
+  };
+});
+---
+
+<svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  {
+    layers.map(({ lines, dots, opacity, width }) => (
+      <g opacity={opacity}>
+        <path d={lines} stroke="currentColor" stroke-width={width} stroke-opacity="0.55" />
+        {dots.map(({ x, y, r }) => (
+          <circle cx={x} cy={y} r={r} fill="currentColor" />
+        ))}
+        {dots
+          .filter(({ r }) => r > 4.2)
+          .map(({ x, y, r }) => (
+            <circle cx={x} cy={y} r={r + 6} fill="none" stroke="currentColor" stroke-opacity="0.6" />
+          ))}
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--on-navy-soft);
+    opacity: 0.75;
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.06) 25%, #000 80%);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.06) 25%, #000 80%);
+  }
+
+  /* On phones the words fill the width, so the drawing stays below them. */
+  @media (width < 48rem) {
+    svg {
+      opacity: 0.6;
+      -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.08) 55%, #000);
+      mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.08) 55%, #000);
+    }
+  }
+</style>

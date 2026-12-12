@@ -1,5 +1,6 @@
-// Builds the APA (7th edition) citation shown on each article page.
-import type { Article } from './journal';
+// Builds the citations shown on each article page, in two formats.
+import { formatDate, shortName, type Article, type Listed } from './journal';
+import { settings } from './settings';
 
 type Author = Article['data']['authors'][number];
 
@@ -25,20 +26,52 @@ function apaAuthors(authors: Author[]) {
   return `${names.slice(0, -1).join(', ')}, & ${names.at(-1)}`;
 }
 
-export function apaCitation(
-  article: Article,
-  issue: { volume: number; issue: number },
-  journalName: string,
-  url: string,
-) {
-  const { authors, title, datePublished } = article.data;
-  const lead = `${apaAuthors(authors).replace(/([^.])$/, '$1.')} (${datePublished.getUTCFullYear()}).`;
-  return {
-    lead,
-    title: /[.?!]$/.test(title) ? title : `${title}.`,
-    journal: journalName,
-    volume: String(issue.volume),
-    issue: `(${issue.issue}).`,
-    url,
-  };
+/** "Lopez, M. R." becomes "Lopez MR". */
+function journalAuthor(author: Author) {
+  const [last, ...initials] = apaName(author).split(', ');
+  return [last, initials.join('').replace(/[.\s-]/g, '')].filter(Boolean).join(' ');
+}
+
+/** Science and medical journals list up to 6 authors. With more, they show 3 and "et al". */
+function journalAuthors(authors: Author[]) {
+  const names = authors.map(journalAuthor);
+  return names.length > 6 ? `${names.slice(0, 3).join(', ')}, et al` : names.join(', ');
+}
+
+const endWithPeriod = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
+
+/** Pieces of a citation. The ones marked italic are in italics on the page. */
+export type Citation = { text: string; italic?: boolean }[];
+
+/** Authors. Title. Journal. Year;Volume(Issue):Article number. */
+export function journalCitation({ article, issue }: Listed): Citation {
+  const { authors, title, datePublished, articleNumber } = article.data;
+  const place = issue
+    ? `${datePublished.getUTCFullYear()};${issue.entry.data.volume}(${issue.entry.data.issue}):${articleNumber}.`
+    : `Published online ${formatDate(datePublished)}.`;
+  return [
+    { text: `${endWithPeriod(journalAuthors(authors))} ${endWithPeriod(title)} ` },
+    { text: shortName, italic: true },
+    { text: `. ${place}` },
+  ];
+}
+
+/** APA style, 7th edition. */
+export function apaCitation({ article, issue }: Listed, url: string): Citation {
+  const { authors, title, datePublished, articleNumber } = article.data;
+  const lead = `${endWithPeriod(apaAuthors(authors))} (${datePublished.getUTCFullYear()}). ${endWithPeriod(title)} `;
+  if (!issue) {
+    return [
+      { text: lead },
+      { text: settings.journalName, italic: true },
+      { text: `. Advance online publication. ${url}` },
+    ];
+  }
+  return [
+    { text: lead },
+    { text: settings.journalName, italic: true },
+    { text: ', ' },
+    { text: String(issue.entry.data.volume), italic: true },
+    { text: `(${issue.entry.data.issue}), Article ${articleNumber}. ${url}` },
+  ];
 }

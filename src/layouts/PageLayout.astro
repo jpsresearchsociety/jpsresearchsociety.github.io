@@ -1,0 +1,110 @@
+---
+// A page whose words come from a file in content/pages, with links to the other
+// pages of the same menu beside it. Extra parts of a page go into the slots:
+// "header" under the title, "side" above the links, and the rest below the text.
+import { getEntry, render } from 'astro:content';
+import PageHeader from '../components/PageHeader.astro';
+import { sectionOf } from '../lib/menu';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  /** The file's name in content/pages, without .md */
+  page: string;
+  label?: string;
+}
+
+const { page, label } = Astro.props;
+const entry = await getEntry('pages', page);
+if (!entry) throw new Error(`The file content/pages/${page}.md is missing.`);
+const { title, description, intro } = entry.data;
+const { Content } = await render(entry);
+const section = sectionOf(Astro.url.pathname);
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader title={title} intro={intro} label={label}>
+    <slot name="header" />
+  </PageHeader>
+  <div class="wrap layout">
+    <div class="main">
+      <div class="prose"><Content /></div>
+      <slot />
+    </div>
+    <div class="side no-print">
+      <slot name="side" />
+      {
+        section && (
+          <nav aria-label={`Pages in ${section.label}`}>
+            <p class="label">{section.label}</p>
+            <ul>
+              {section.links.map(({ href, label }) => (
+                <li>
+                  <a href={href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem 5rem;
+  }
+
+  .side {
+    display: grid;
+    gap: 2.5rem;
+    align-self: start;
+  }
+
+  nav {
+    border-top: 3px solid var(--navy);
+  }
+
+  .label {
+    padding-block: 1rem 0.6rem;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  li a[aria-current] {
+    color: var(--navy);
+    font-weight: 650;
+  }
+
+  @media (width >= 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 44rem) 17rem;
+      justify-content: space-between;
+    }
+
+    .side {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+    }
+  }
+</style>

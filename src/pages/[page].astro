@@ -1,0 +1,14 @@
+---
+// Turns every file in content/pages into a page. A few pages show more than
+// text, so they have their own file next to this one.
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+
+export async function getStaticPaths() {
+  const withOwnFile = ['contact', 'editorial-board', 'submit'];
+  const pages = await getCollection('pages', ({ id }) => !withOwnFile.includes(id));
+  return pages.map(({ id }) => ({ params: { page: id } }));
+}
+---
+
+<PageLayout page={Astro.params.page} />

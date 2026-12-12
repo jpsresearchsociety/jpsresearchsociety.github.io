@@ -1,56 +1,73 @@
 /* ==================================================================
    COLORS AND FONTS
-   To switch to school colors, change --accent and --panel below, once
-   for light mode and once for dark mode.
+   This is the only file with colors in it. Change a value here and it
+   changes everywhere on the site.
 
-   --accent  links, buttons and headings. Must be dark in light mode and
-             light in dark mode, so it can be read on the background.
-   --panel   solid blocks with white text on them, like issue covers and
-             the Call for Submissions box. Must be dark in both modes.
-
-   Check a new color at https://webaim.org/resources/contrastchecker/
-   (aim for a ratio of 4.5 or more).
+   After changing a color, check it at
+   https://webaim.org/resources/contrastchecker/
+   Text needs a ratio of 4.5 or more against what is behind it.
    ================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --accent: #14305c;
-  --panel: #14305c;
-  --on-panel: #ffffff;
+  /* ---------- Brand navy ----------
+     For the top bar, the hero, the side panels and the footer. Always has
+     white text on it. Keep it off the normal page background. */
+  --navy: #13294b;
+  --navy-deep: #0a1a33; /* the bar at the very bottom */
+  --on-navy: #ffffff;
+  --on-navy-soft: #c3cfe2; /* quieter text on navy */
+  --on-navy-line: #3b5379; /* thin lines on navy */
 
+  /* ---------- Accent red ----------
+     Only for the buttons that matter most: Submit and Download PDF. */
+  --accent: #9b1c2e;
+  --accent-dark: #7c1424; /* when the mouse is over the button */
+  --on-accent: #ffffff;
+
+  /* ---------- Pages ---------- */
   --background: #ffffff;
-  --surface: #f3f6fa;
-  --text: #1a2230;
-  --text-soft: #4c586a;
-  --line: #d5dde8;
-  --line-strong: #8391a5;
-  --highlight: #ffe9a8;
+  --surface: #f5f6f7; /* light gray areas */
+  --text: #1b1f26;
+  --text-soft: #555d69;
+  --link: #1c4480;
+  --line: #dde0e5;
+  --line-strong: #878f9b;
+  --highlight: #ffe9a8; /* behind [BOARD TO CONFIRM] */
   --on-highlight: #3d2f00;
 
+  /* ---------- Subjects ----------
+     The color behind the drawn pictures. The name after "--subject-" is the
+     subject from content/settings.yaml in small letters with hyphens. A subject
+     without a line here uses "other". Keep them dark, with white lines on top. */
+  --subject-biology: #2f6b4a;
+  --subject-chemistry: #8a4b1f;
+  --subject-physics: #3b4c9b;
+  --subject-computer-science: #1f6470;
+  --subject-engineering: #56606e;
+  --subject-mathematics: #6a3d7c;
+  --subject-neuroscience-and-psychology: #8c3a63;
+  --subject-medicine-and-health: #a03b3b;
+  --subject-environmental-science: #5c6b24;
+  --subject-social-sciences: #7a5a14;
+  --subject-other: #46536a;
+
+  /* ---------- Fonts ----------
+     The font files are loaded in src/layouts/BaseLayout.astro. */
   --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --page-width: 72rem;
+  /* ---------- Sizes ---------- */
+  --page-width: 74rem;
   /* About 70 characters of article text per line. */
   --reading-width: 37.5rem;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
-  --header-height: 4.25rem;
+  --header-height: 5.25rem;
 }
 
-/* "screen" keeps printed pages light even when the computer is in dark mode. */
-@media screen and (prefers-color-scheme: dark) {
+@media (width < 66rem) {
   :root {
-    --accent: #a6c4f5;
-    --panel: #1c3966;
-
-    --background: #0e1522;
-    --surface: #17202f;
-    --text: #e5eaf2;
-    --text-soft: #aab6c8;
-    --line: #2b384c;
-    --line-strong: #6c7d96;
-    --highlight: #5a4710;
-    --on-highlight: #ffefc2;
+    --header-height: 4.25rem;
   }
 }

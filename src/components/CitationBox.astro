@@ -1,35 +1,41 @@
 ---
-// "How to cite", in APA style. The copy button needs JavaScript, so it stays
-// hidden without it. The citation itself can always be selected and copied.
-import { apaCitation } from '../lib/citation';
-import type { Article, Issue } from '../lib/journal';
-import { settings } from '../lib/settings';
+// "Cite this article", in two formats. The copy buttons need JavaScript, so they
+// stay hidden without it. The citations can always be selected and copied.
+import { apaCitation, journalCitation } from '../lib/citation';
+import type { Listed } from '../lib/journal';
 
-interface Props {
-  article: Article;
-  issue: Issue;
+interface Props extends Listed {
   url: string;
 }
 
 const { article, issue, url } = Astro.props;
-const cite = apaCitation(article, issue.entry.data, settings.journalName, url);
+const formats = [
+  { name: 'Journal format', citation: journalCitation({ article, issue }) },
+  { name: 'APA style, 7th edition', citation: apaCitation({ article, issue }, url) },
+];
 ---
 
-<section class="cite" aria-labelledby="cite-heading">
-  <h2 id="cite-heading">How to cite</h2>
-  <p id="citation">{cite.lead} {cite.title} <i>{cite.journal}</i>, <i>{cite.volume}</i>{cite.issue} {cite.url}</p>
-  <button class="button quiet" id="copy-citation" type="button" hidden>Copy citation</button>
+<section class="cite" id="cite" aria-labelledby="cite-heading">
+  <h2 id="cite-heading">Cite this article</h2>
+  {
+    formats.map(({ name, citation }) => (
+      <div class="format">
+        <h3 class="label">{name}</h3>
+        <p class="citation">{citation.map(({ text, italic }) => (italic ? <i>{text}</i> : <Fragment>{text}</Fragment>))}</p>
+        <button class="button copy" type="button" aria-label={`Copy the citation in ${name}`} hidden>
+          Copy
+        </button>
+      </div>
+    ))
+  }
   <span class="visually-hidden" role="status" id="copy-status"></span>
-  <p class="style-name">APA style, 7th edition</p>
 </section>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('#copy-citation')!;
-  const citation = document.querySelector<HTMLElement>('#citation')!;
   const status = document.querySelector<HTMLElement>('#copy-status')!;
 
   // Copies with italics for Google Docs and Word, and as plain text elsewhere.
-  async function copy() {
+  async function copy(citation: HTMLElement) {
     const text = citation.innerText.trim();
     try {
       await navigator.clipboard.write([
@@ -43,18 +49,19 @@ const cite = apaCitation(article, issue.entry.data, settings.journalName, url);
     }
   }
 
-  if (navigator.clipboard) {
+  for (const format of navigator.clipboard ? document.querySelectorAll('.format') : []) {
+    const button = format.querySelector<HTMLButtonElement>('.copy')!;
     button.hidden = false;
     button.addEventListener('click', async () => {
       try {
-        await copy();
+        await copy(format.querySelector<HTMLElement>('.citation')!);
         button.textContent = 'Copied';
         status.textContent = 'Citation copied';
       } catch {
-        button.textContent = 'Select the text above to copy it';
+        button.textContent = 'Select the text to copy it';
       }
       setTimeout(() => {
-        button.textContent = 'Copy citation';
+        button.textContent = 'Copy';
         status.textContent = '';
       }, 2500);
     });
@@ -63,57 +70,67 @@ const cite = apaCitation(article, issue.entry.data, settings.journalName, url);
 
 <style>
   .cite {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.25rem;
     margin-top: 3.5rem;
     padding: clamp(1.25rem, 4vw, 1.9rem);
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    border-top: 3px solid var(--navy);
+    background: var(--surface);
   }
 
-  h2,
-  #citation {
-    flex-basis: 100%;
+  .cite h2 {
+    font-size: 1.5rem;
   }
 
-  h2 {
-    font-size: 1.35rem;
+  .format {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 1.5rem;
+    align-items: start;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
   }
 
-  #citation {
+  .label {
+    align-self: center;
+  }
+
+  .citation {
+    grid-row: 2;
+    grid-column: 1 / -1;
     font: 400 1.0625rem/1.6 var(--serif);
     overflow-wrap: anywhere;
   }
 
-  [hidden] {
-    display: none;
+  .copy {
+    min-height: 2.25rem;
+    padding: 0.3rem 1rem;
+    font-size: 0.875rem;
   }
 
-  .style-name {
-    color: var(--text-soft);
-    font-size: 0.9rem;
+  .copy[hidden] {
+    display: none;
   }
 
   @media print {
     .cite {
-      gap: 6pt;
       margin-top: 18pt;
-      padding: 12pt;
+      padding: 10pt 0 0;
+      background: none;
       break-inside: avoid;
     }
 
-    h2 {
+    .cite h2 {
       font-size: 13pt;
     }
 
-    #citation {
-      font-size: 10pt;
+    .format {
+      margin-top: 8pt;
+      padding-top: 0;
+      border: 0;
     }
 
-    .style-name {
-      display: none;
+    .citation {
+      font-size: 10pt;
     }
   }
 </style>

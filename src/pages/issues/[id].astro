@@ -14,7 +14,7 @@ const { title } = issue.entry.data;
 
 <BaseLayout
   title={title ? `${title} (${issue.label})` : `${issue.label}, ${issue.season}`}
-  description={`${issue.label} (${issue.season}): the editor's note and all articles in this issue, grouped by field.`}
+  description={`${issue.label} (${issue.season}): the editor's note and all articles in this issue, grouped by subject.`}
 >
   <IssueContents issue={issue} />
 </BaseLayout>

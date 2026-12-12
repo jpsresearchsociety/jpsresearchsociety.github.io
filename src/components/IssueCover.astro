@@ -4,8 +4,8 @@
 // information shown next to it, so screen readers skip it.
 import { Image } from 'astro:assets';
 import type { Issue } from '../lib/journal';
-import { rosette } from '../lib/rosette';
 import { settings } from '../lib/settings';
+import Rosette from './Rosette.astro';
 
 interface Props {
   issue: Issue;
@@ -15,7 +15,6 @@ interface Props {
 
 const { issue, eager = false } = Astro.props;
 const { volume, issue: number, cover } = issue.entry.data;
-const rings = rosette(volume, number);
 ---
 
 <div class="cover" aria-hidden="true">
@@ -24,19 +23,7 @@ const rings = rosette(volume, number);
       <Image src={cover} alt="" width={720} loading={eager ? 'eager' : 'lazy'} />
     ) : (
       <div class="drawn">
-        <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="0.35">
-          {rings.map((ring, index) => (
-            <>
-              <path id={`${issue.entry.id}-ring-${index}`} d={ring.path} />
-              {Array.from({ length: ring.copies - 1 }, (_, copy) => (
-                <use
-                  href={`#${issue.entry.id}-ring-${index}`}
-                  transform={`rotate(${+((copy + 1) * ring.step).toFixed(3)})`}
-                />
-              ))}
-            </>
-          ))}
-        </svg>
+        <Rosette volume={volume} issue={number} id={`cover-${issue.entry.id}`} />
         <p class="journal">{settings.journalName}</p>
         <p class="number">
           <span>{issue.label}</span>
@@ -52,7 +39,6 @@ const rings = rosette(volume, number);
     container-type: inline-size;
     width: 100%;
     overflow: hidden;
-    border-radius: 3px;
     box-shadow:
       0 1px 2px rgb(10 20 40 / 0.2),
       0 0.75rem 2rem rgb(10 20 40 / 0.16);
@@ -71,11 +57,11 @@ const rings = rosette(volume, number);
     aspect-ratio: 3 / 4;
     padding: 8cqi;
     overflow: hidden;
-    background: var(--panel);
-    color: var(--on-panel);
+    background: var(--navy);
+    color: var(--on-navy);
   }
 
-  svg {
+  .drawn :global(svg) {
     position: absolute;
     top: 47%;
     left: 14%;

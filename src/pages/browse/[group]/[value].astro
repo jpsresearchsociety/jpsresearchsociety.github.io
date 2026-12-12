@@ -1,0 +1,51 @@
+---
+// One page for each subject and each article type that has articles.
+import ArticleEntry from '../../../components/ArticleEntry.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getArticles } from '../../../lib/journal';
+import { settings, slugify } from '../../../lib/settings';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  const pagesFor = (group: string, label: string, key: 'field' | 'articleType', names: string[]) =>
+    names.flatMap((name) => {
+      const articles = all.filter(({ article }) => article.data[key] === name);
+      if (articles.length === 0) return [];
+      return { params: { group, value: slugify(name) }, props: { name, label, articles, showField: key !== 'field' } };
+    });
+  return [
+    ...pagesFor('subject', 'Subject', 'field', settings.fields),
+    ...pagesFor('type', 'Article type', 'articleType', settings.articleTypes),
+  ];
+}
+
+const { name, label, articles, showField } = Astro.props;
+const { group } = Astro.params;
+---
+
+<BaseLayout title={name} description={`Articles in ${settings.journalName}. ${label}: ${name}.`}>
+  <PageHeader
+    label={label}
+    title={name}
+    intro={articles.length === 1 ? '1 article.' : `${articles.length} articles, newest first.`}
+  />
+  <div class="wrap">
+    {articles.map(({ article }, index) => (
+      <ArticleEntry article={article} heading="h2" showField={showField} eager={index < 2} />
+    ))}
+    <p class="more">
+      <a class="more-link" href={`/browse/${group}/`}>{group === 'subject' ? 'See all subjects' : 'See all article types'}</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap > :global(.entry:first-child) {
+    padding-top: 0;
+  }
+
+  .more {
+    margin-top: 1.5rem;
+  }
+</style>

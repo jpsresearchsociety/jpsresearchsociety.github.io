@@ -30,14 +30,23 @@ export async function getIssues(): Promise<Issue[]> {
             `Rename the file to ${expectedName}.md, or fix the numbers inside it.`,
         );
       }
+      const inIssue = articles
+        .filter((article) => article.data.issue === entry.id)
+        .sort((a, b) => a.data.articleNumber! - b.data.articleNumber!);
+      inIssue.forEach((article, index) => {
+        const before = inIssue[index - 1];
+        if (before?.data.articleNumber !== article.data.articleNumber) return;
+        throw new Error(
+          `${before.filePath} and ${article.filePath} both have articleNumber: ${article.data.articleNumber}. ` +
+            'Every article in an issue needs its own number. Change the newer one.',
+        );
+      });
       return {
         entry,
         url: `/issues/${entry.id}/`,
         label: `Volume ${volume}, Issue ${issue}`,
         season: `${season} ${year}`,
-        articles: articles
-          .filter((article) => article.data.issue === entry.id)
-          .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+        articles: inIssue,
       };
     })
     .sort(
@@ -46,15 +55,31 @@ export async function getIssues(): Promise<Issue[]> {
     );
 }
 
-/** Every published article with its issue, newest first. */
-export async function getArticles() {
-  const issues = await getIssues();
-  return issues
-    .flatMap((issue) => issue.articles.map((article) => ({ article, issue })))
-    .sort((a, b) => b.article.data.datePublished.valueOf() - a.article.data.datePublished.valueOf());
+/** An article and its issue. Articles in press do not have an issue yet. */
+export interface Listed {
+  article: Article;
+  issue?: Issue;
 }
 
-/** Groups articles by field, in the order the fields have in the settings file. */
+/** Articles that are online but not in an issue yet, newest first. */
+export async function getArticlesInPress(): Promise<Listed[]> {
+  const articles = await getCollection('articles', ({ data }) => data.issue === 'in press');
+  return articles.map((article) => ({ article })).sort(newestFirst);
+}
+
+/** Every published article, newest first. */
+export async function getArticles(): Promise<Listed[]> {
+  const issues = await getIssues();
+  return [
+    ...(await getArticlesInPress()),
+    ...issues.flatMap((issue) => issue.articles.map((article) => ({ article, issue }))),
+  ].sort(newestFirst);
+}
+
+const newestFirst = (a: Listed, b: Listed) =>
+  b.article.data.datePublished.valueOf() - a.article.data.datePublished.valueOf();
+
+/** Groups articles by subject, in the order the subjects have in the settings file. */
 export function groupByField(articles: Article[]) {
   return settings.fields
     .map((field) => ({ field, articles: articles.filter((article) => article.data.field === field) }))
@@ -64,8 +89,11 @@ export function groupByField(articles: Article[]) {
 export const articleUrl = (article: Article) => `/articles/${article.id}/`;
 /** Google Scholar asks for the PDF to sit in the same folder as the article page. */
 export const pdfUrl = (article: Article) => `/articles/${article.id}/${article.id}.pdf`;
-export const browseUrl = (filter: 'field' | 'type', value: string) =>
-  `/browse/?${filter}=${slugify(value)}`;
+export const subjectUrl = (field: string) => `/browse/subject/${slugify(field)}/`;
+export const typeUrl = (articleType: string) => `/browse/type/${slugify(articleType)}/`;
+
+/** The journal's name inside a sentence or a citation, without "The" in front. */
+export const shortName = settings.journalName.replace(/^The\s+/, '');
 
 /** Dates are stored without a time, so always format them in UTC. */
 export const formatDate = (date: Date) =>

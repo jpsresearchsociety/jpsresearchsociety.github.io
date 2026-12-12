@@ -25,7 +25,7 @@ authors:
   - name: "First Last"
     grade: 10
 
-# REQUIRED. Must match a field in content/settings.yaml exactly:
+# REQUIRED. The subject. Must match one in content/settings.yaml exactly:
 # Biology, Chemistry, Physics, Computer Science, Engineering, Mathematics,
 # Neuroscience and Psychology, Medicine and Health, Environmental Science,
 # Social Sciences
@@ -35,7 +35,14 @@ field: Biology
 articleType: Original Research
 
 # REQUIRED. The issue's file name, without .md
+# If the article is finished but its issue is not, write:  issue: in press
+# The article then shows up under Articles in Press until you change this line.
 issue: volume-1-issue-1
+
+# REQUIRED once the article has an issue. Number the articles in each issue
+# 1, 2, 3 and so on. The number is part of the citation, so never change it after
+# the issue is published. The website also uses it to order the articles.
+articleNumber: 1
 
 # REQUIRED. 150 to 250 words, as one paragraph. Keep the >- and start every line
 # with two spaces.

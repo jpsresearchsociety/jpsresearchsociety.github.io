@@ -1,0 +1,71 @@
+---
+// The navy panel beside the article list on the home page.
+import type { Issue } from '../lib/journal';
+import Rosette from './Rosette.astro';
+
+interface Props {
+  issue?: Issue;
+}
+
+const { issue } = Astro.props;
+---
+
+<section class="panel on-navy" aria-labelledby="current-heading">
+  {issue && <Rosette volume={issue.entry.data.volume} issue={issue.entry.data.issue} id="panel" />}
+  <h2 class="label" id="current-heading">Current issue</h2>
+  {
+    issue ? (
+      <>
+        <p class="volume">{issue.label}</p>
+        <p>{issue.season}</p>
+        {issue.entry.data.title && <p class="title">{issue.entry.data.title}</p>}
+        <a class="more-link" href="/current-issue/">
+          Read this issue
+        </a>
+      </>
+    ) : (
+      <p class="volume">Our first issue is on its way</p>
+    )
+  }
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    padding: 1.75rem;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--on-navy-soft);
+  }
+
+  .panel :global(svg) {
+    position: absolute;
+    right: -42%;
+    bottom: -62%;
+    width: 100%;
+    opacity: 0.4;
+  }
+
+  .panel > :not(:global(svg)) {
+    position: relative;
+  }
+
+  .volume {
+    margin-top: 0.5rem;
+    color: var(--on-navy);
+    font: 600 1.75rem/1.2 var(--serif);
+  }
+
+  .title {
+    max-width: 14rem;
+    margin-top: 0.35rem;
+    color: var(--on-navy);
+  }
+
+  .more-link {
+    margin-top: 0.85rem;
+  }
+</style>

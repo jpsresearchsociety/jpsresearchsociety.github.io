@@ -26,7 +26,7 @@ body {
 
 main {
   flex: 1;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 9vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 6rem);
 }
 
 h1,
@@ -41,10 +41,9 @@ h4 {
 }
 
 h1 {
-  color: var(--accent);
-  font-size: clamp(2.1rem, 1.5rem + 2.7vw, 3.25rem);
+  font-size: clamp(2.1rem, 1.6rem + 2.1vw, 3rem);
   letter-spacing: -0.015em;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 h2 {
@@ -71,7 +70,7 @@ svg {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -81,13 +80,16 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--link);
   outline-offset: 3px;
-  border-radius: 2px;
+}
+
+.on-navy :focus-visible {
+  outline-color: var(--on-navy);
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: color-mix(in srgb, var(--link) 22%, transparent);
 }
 
 .wrap {
@@ -106,6 +108,19 @@ a:hover {
   white-space: nowrap;
 }
 
+/* ---------- Small spaced capitals, for article types and section names ---------- */
+
+.label {
+  color: var(--navy);
+  font: 600 0.75rem/1.4 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.on-navy .label {
+  color: var(--on-navy-soft);
+}
+
 /* ---------- Buttons ---------- */
 
 .button {
@@ -114,28 +129,45 @@ a:hover {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.6rem 1.15rem;
-  border: 1.5px solid var(--accent);
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--background);
-  font: 600 0.975rem/1.25 var(--sans);
+  padding: 0.55rem 1.4rem;
+  border: 1.5px solid var(--navy);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--navy);
+  font: 600 0.95rem/1.25 var(--sans);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 .button:hover {
-  background: color-mix(in srgb, var(--accent) 86%, var(--text-soft));
+  background: var(--navy);
+  color: var(--on-navy);
 }
 
-.button.quiet {
-  background: transparent;
-  color: var(--accent);
+/* For the most important buttons only. */
+.button.important {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.button.quiet:hover {
-  background: var(--surface);
+.button.important:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.on-navy .button:not(.important) {
+  border-color: var(--on-navy);
+  color: var(--on-navy);
+}
+
+.on-navy .button:not(.important):hover {
+  background: var(--on-navy);
+  color: var(--navy);
 }
 
 .button-row {
@@ -144,17 +176,38 @@ a:hover {
   gap: 0.75rem;
 }
 
-/* ---------- Simple page opening (Submit, About, Browse...) ---------- */
+/* ---------- "View more" links with a chevron ---------- */
 
-.page-intro {
-  max-width: 46rem;
-  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+.more-link {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.page-intro p {
-  margin-top: 1rem;
-  color: var(--text-soft);
-  font-size: 1.15rem;
+.more-link::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin: 0 0.2em 0.06em 0.55em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  transition: translate 0.15s;
+}
+
+.more-link:hover {
+  text-decoration: underline;
+}
+
+.more-link:hover::after {
+  translate: 3px 0;
+}
+
+.on-navy .more-link {
+  color: var(--on-navy);
 }
 
 /* ---------- Text written in Markdown ---------- */
@@ -243,7 +296,7 @@ a:hover {
   width: 1.2rem;
   height: 1.2rem;
   margin: 0.2rem 0 0;
-  accent-color: var(--accent);
+  accent-color: var(--navy);
 }
 
 .to-confirm {
@@ -266,9 +319,6 @@ a:hover {
 .prose img {
   display: block;
   margin-inline: auto;
-  border-radius: 3px;
-  /* Charts are usually drawn on white, so keep white behind them in dark mode. */
-  background: #fff;
 }
 
 .prose figcaption,
@@ -365,6 +415,7 @@ a:hover {
     padding: 0;
   }
 
+  .top-bar,
   .site-header,
   .site-footer,
   .skip-link,
@@ -439,5 +490,11 @@ a:hover {
   a {
     color: inherit;
     text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

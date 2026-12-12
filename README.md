@@ -11,7 +11,9 @@ This folder is the whole website. You do not need to know how to code to run it.
 * [Add a new issue](#add-a-new-issue)
 * [Add an image or a PDF](#add-an-image-or-a-pdf)
 * [Add or remove board members](#add-or-remove-board-members)
-* [Change the text on Submit, About, or Contact](#change-the-text-on-a-page)
+* [Change the calls for submissions](#change-the-calls-for-submissions)
+* [Change the text on a page, or add a page](#change-the-text-on-a-page)
+* [Change the colors or fonts](#change-the-colors-or-fonts)
 * [Fix a failed build](#the-build-failed-what-now)
 * [Put the site online for the first time](#put-the-site-online-for-the-first-time)
 * [See the site on your own computer](#see-the-site-on-your-own-computer-optional)
@@ -20,11 +22,11 @@ This folder is the whole website. You do not need to know how to code to run it.
 
 | Folder or file | What is in it |
 | --- | --- |
-| `content/settings.yaml` | Journal name, tagline, email, form link, deadline, mission, list of fields |
+| `content/settings.yaml` | Journal name, tagline, email, form link, deadline, calls for submissions, list of subjects |
 | `content/board.yaml` | The editorial board |
 | `content/issues/` | One file per issue |
 | `content/articles/` | One file per article |
-| `content/pages/` | The text of the Submit, About, and Contact pages |
+| `content/pages/` | The text of the other pages, such as About, For Authors, and Review Process |
 | `content/images/` | Figures, covers, and board photos |
 | `content/pdfs/` | Article PDFs |
 | `templates/` | Files to copy when you add an article or issue |
@@ -59,17 +61,34 @@ For the form link, open the form the way a student would see it and copy the ful
 
 If your form asks people to **upload a file**, Google does not let it be filled out inside another website, and people have to sign in to a Google account. The button that opens the form in a new tab still works.
 
+## Change the calls for submissions
+
+The list on the home page and the Submit page is in `content/settings.yaml`, under `callTopics`. Each topic has two lines:
+
+```yaml
+  - topic: "Water in our town"
+    status: Open
+```
+
+Change `Open` to `Closed` when you stop taking papers on a topic. Delete both lines to remove it.
+
 ## Add an article
 
-The article's issue must exist first. If it does not, [add the issue](#add-a-new-issue).
+The article's issue must exist first. If it does not, [add the issue](#add-a-new-issue), or put the article online early as an [article in press](#articles-in-press).
 
 1. **Upload the files.** If the article has figures or a PDF, [add them first](#add-an-image-or-a-pdf).
 2. **Copy the template.** Open `templates/new-article.md` and click the **Copy raw file** button (two overlapping squares) at the top right of the file.
 3. **Make a new file.** Go to the `content/articles` folder, click **Add file**, then **Create new file**.
 4. **Name it.** The name becomes the web address, so use small letters and hyphens and end with `.md`, like `water-quality-edison.md`. Do not rename it after it is published, or old links will stop working.
-5. **Paste and fill it in.** The top part, between the two lines of three dashes, holds the details. The notes there explain each one. The article's text goes below.
+5. **Paste and fill it in.** The top part, between the two lines of three dashes, holds the details. The notes there explain each one. Give the article the next free `articleNumber` in its issue: 1 for the first article, 2 for the next. The article's text goes below.
 6. **Save it** with **Commit changes...** and check the **Actions** tab.
 7. **Look at the live page**, on your phone too. Check the names, figures, and equations.
+
+The small picture next to the article in lists is its first figure. If it has no figures, the website draws a pattern in the color of its subject.
+
+### Articles in press
+
+If an article is finished before its issue is, you can put it online early. Write `issue: in press` and leave out `articleNumber`. It shows up on the **Articles in Press** page. When the issue is ready, change the line to the issue's name, like `issue: volume-1-issue-2`, and add its `articleNumber`.
 
 ### Writing the text
 
@@ -97,7 +116,7 @@ The article's issue must exist first. If it does not, [add the issue](#add-a-new
 3. Name it after its numbers, exactly like this: `volume-1-issue-2.md`.
 4. Paste, fill in the details, and write the editor's note at the bottom. Leave `draft: true` as it is. Commit.
 5. Add the articles one at a time. In each one, write `issue: volume-1-issue-2`. While the issue is a draft, it and its articles stay hidden.
-6. To highlight two or three articles on the home page, add `featured: true` to them.
+6. The home page shows five articles. To put some of them first, add `featured: true` to them.
 7. **To publish,** open the issue file, change `draft: true` to `draft: false`, and commit. The whole issue goes online together. The home page and Current Issue switch to it, and the older issue stays in Past Issues.
 8. Update the `deadline` in `content/settings.yaml`.
 
@@ -133,9 +152,19 @@ Remember to update grades every September. The faculty advisor's name is in `con
 
 ## Change the text on a page
 
-The text of the pages is in `content/pages`: `submit.md`, `about.md`, `get-involved.md` (the end of the About page), and `contact.md`. Edit them like any other file.
+The text of the pages is in `content/pages`. The file name matches the web address, so `for-authors.md` is the page `/for-authors/`. Edit them like any other file.
 
 Search these files for **[BOARD TO CONFIRM]**. It marks rules the editorial board still has to decide on, and the website highlights it in yellow. Once the board agrees, fix the text if needed and delete the mark.
+
+**To add a page,** make a new file in `content/pages`, like `dress-code.md`. Copy the top part of another page (the title, description, and intro) and write the text below it. To show it in the menu, add a line for it in `src/lib/menu.ts`, next to the others.
+
+**A note about the words "peer reviewed."** The website does not use them, because readers expect them to mean a specific process. It says "reviewed by student editors and a faculty advisor" instead. That sentence is `reviewStatement` in `content/settings.yaml`. Make sure it always matches what you really do, and what the Review Process page says.
+
+## Change the colors or fonts
+
+All colors and fonts are in one file, `src/styles/theme.css`. Each color has a note that says what it is for. Navy is for the top bar, the home page banner, side panels, and the bottom of the page. Red is only for the most important buttons. The last group holds the color of each subject. If you add a subject to the settings, you can give it a color there too.
+
+After you change a color, check it with the [contrast checker](https://webaim.org/resources/contrastchecker/). Text needs a ratio of 4.5 or more.
 
 ## The build failed. What now?
 
@@ -153,7 +182,9 @@ A red X on the **Actions** tab means the newest change did not go online. The li
 | The message says | What to do |
 | --- | --- |
 | `articles → some-name data does not match collection schema` | A detail at the top of `content/articles/some-name.md` is missing or wrong. The next lines say which one and how to fix it. `issues →` and `board →` mean the same for issues and the board. `member-3` is the third person in `board.yaml`. |
-| `is not on the list` | The field, article type, or issue does not match. Copy one from the list in the message. |
+| `is not on the list` | The subject, article type, or issue does not match. Copy one from the list in the message. |
+| `articleNumber` and `This is missing` | Number the articles in the issue 1, 2, 3 and so on. |
+| `both have articleNumber` | Two articles in the same issue have the same number. Change the newer one. |
 | `is not a date the site can read` | Write dates like `2027-01-29`, without quotation marks. |
 | `Nested mappings are not allowed` | Some text has a colon in it and needs quotation marks: `title: "Sleep: a short review"` |
 | `Missing closing "quote` | A quotation mark is missing at the start or end of the text. |
@@ -198,6 +229,8 @@ You never have to type the website's address into a file. GitHub fills it in.
 ### Before you share the link
 
 - [ ] Fill in the four placeholders in `content/settings.yaml`: `[TAGLINE]`, `[CONTACT EMAIL]`, `[GOOGLE FORM LINK]`, and `[DEADLINE]`. Check the journal name too.
+- [ ] Replace the sample topics under `callTopics` in `content/settings.yaml`.
+- [ ] Confirm the `reviewStatement` in `content/settings.yaml`.
 - [ ] Settle every `[BOARD TO CONFIRM]` in `content/pages`.
 - [ ] Replace the sample people in `content/board.yaml`.
 - [ ] Delete the samples (see below).
@@ -246,8 +279,10 @@ npm run preview
 ## For someone who codes
 
 * The site uses [Astro](https://astro.build) and builds to plain HTML. Search is [Pagefind](https://pagefind.app), and equations are drawn by KaTeX during the build.
-* Colors and fonts are in `src/styles/theme.css`. To switch to school colors, change `--accent` and `--panel` there.
-* To change the icon or the link preview image, replace `favicon.svg`, `apple-touch-icon.png` (180 by 180), and `share-image.png` (1200 by 630) in `public`. Keep the file names.
+* Colors and fonts are in `src/styles/theme.css`. The site is light only, on purpose.
+* The links in the menu, the footer, and the side lists all come from `src/lib/menu.ts`. Every file in `content/pages` becomes a page through `src/pages/[page].astro`.
+* The drawn pictures are made in `src/lib/patterns.ts` (articles, subjects, and the home page) and `src/lib/rosette.ts` (issue covers). `src/lib/figures.ts` finds an article's first figure.
+* To change the icon or the link preview image, replace `favicon.svg`, `apple-touch-icon.png` (180 by 180), and `share-image.png` (1200 by 630) in `public`. Keep the file names. The monogram in the footer is `src/components/Monogram.astro`. It is our own design. The school's logo and seal need the school's permission.
 * The content rules and their error messages are in `src/content.config.ts` and `src/lib/settings.ts`. Captions, checklists, and the email check are in `src/lib/rehype-journal.mjs`.
 * Package versions are fixed, so the site keeps building the same way. There is no need to update them on a schedule. If you do, run `npm run build` and look at every kind of page before you commit.
 * There are no cookies, analytics, or outside requests. The one exception is the Google Form, which loads only when a visitor opens it.

@@ -13,6 +13,9 @@
 
 journalName: "The JPS Journal of Student Research"
 
+# The small capitals under the journal name at the top of every page.
+subtitle: "A student research journal of John P. Stevens High School"
+
 # One short line shown under the journal name on the home page.
 tagline: "[TAGLINE]"
 
@@ -31,17 +34,36 @@ deadline: "[DEADLINE]"
 
 # ---------- Short texts ----------
 
-# Shown on the home page. Keep it to 2 or 3 sentences.
+# Shown at the top of the home page. Keep it to 1 or 2 sentences.
 mission: >-
   We publish original research, review articles, and short research briefs
   written by students at John P. Stevens High School, in every field from
   biology to the social sciences. Our goal is to give careful student work a
   place where anyone can read it, cite it, and build on it.
 
-# Shown in the Call for Submissions box.
+# BOARD TO CONFIRM. Shown at the bottom of every page and beside every article.
+# It must match what you really do. Do not write "peer reviewed" unless the
+# Review Process page (content/pages/review-process.md) describes a real one.
+reviewStatement: "Articles are reviewed by student editors and a faculty advisor."
+
+
+# ---------- Calls for submissions ----------
+
+# Shown on the home page and the Submit page.
 callForSubmissions: >-
   Finished a science fair project, a class paper, or a study of your own?
   Send it to us. You do not need any publishing experience.
+
+# Topics you are looking for right now. Each one starts with a dash.
+# status is Open or Closed. These three are samples: replace or delete them.
+# To hide the list, delete all of its lines and write:  callTopics: []
+callTopics:
+  - topic: "SAMPLE: Science close to home"
+    status: Open
+  - topic: "SAMPLE: Health and sleep in high school"
+    status: Open
+  - topic: "SAMPLE: Mathematics you can see"
+    status: Open
 
 
 # ---------- The club ----------
@@ -67,8 +89,8 @@ socialLinks:
 
 # ---------- Lists used by articles ----------
 
-# The research fields an article can belong to. Add, rename or remove lines.
-# If you rename a field, also change it in every article that uses it.
+# The subjects an article can belong to. Add, rename or remove lines.
+# If you rename one, also change it in every article that uses it.
 fields:
   - Biology
   - Chemistry
@@ -82,7 +104,7 @@ fields:
   - Social Sciences
 
 # The kinds of article the journal accepts. If you change these, also update
-# the table in content/pages/submit.md
+# the table in content/pages/for-authors.md
 articleTypes:
   - Original Research
   - Review Article

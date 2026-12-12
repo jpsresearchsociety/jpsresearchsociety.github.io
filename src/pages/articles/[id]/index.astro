@@ -5,7 +5,17 @@ import { render } from 'astro:content';
 import CitationBox from '../../../components/CitationBox.astro';
 import TableOfContents from '../../../components/TableOfContents.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { browseUrl, formatDate, getArticles, isoDate, articleUrl, pdfUrl, shorten } from '../../../lib/journal';
+import {
+  articleUrl,
+  formatDate,
+  getArticles,
+  getArticlesInPress,
+  isoDate,
+  pdfUrl,
+  shorten,
+  subjectUrl,
+  typeUrl,
+} from '../../../lib/journal';
 import { settings } from '../../../lib/settings';
 
 export async function getStaticPaths() {
@@ -14,15 +24,28 @@ export async function getStaticPaths() {
 }
 
 const { article, issue } = Astro.props;
-const { title, authors, field, articleType, abstract, keywords, dateReceived, datePublished, mentor, pdf } =
-  article.data;
-const { volume, issue: issueNumber } = issue.entry.data;
+const {
+  title,
+  authors,
+  field,
+  articleType,
+  articleNumber,
+  abstract,
+  keywords,
+  dateReceived,
+  datePublished,
+  mentor,
+  pdf,
+} = article.data;
 const { Content, headings } = await render(article);
 
 // Long articles get a table of contents. The footnotes list is not part of it.
 const sections = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== 'footnote-label');
 const isLong = sections.filter(({ depth }) => depth === 2).length >= 4;
 
+const place = issue ? `${issue.label}, Article ${articleNumber}` : 'Article in press';
+const neighbors = issue?.articles ?? (await getArticlesInPress()).map((item) => item.article);
+const others = neighbors.filter(({ id }) => id !== article.id).slice(0, 4);
 const pageUrl = new URL(articleUrl(article), Astro.site).href;
 ---
 
@@ -32,20 +55,29 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     {authors.map(({ name }) => <meta name="citation_author" content={name} />)}
     <meta name="citation_publication_date" content={isoDate(datePublished).replaceAll('-', '/')} />
     <meta name="citation_journal_title" content={settings.journalName} />
-    <meta name="citation_volume" content={String(volume)} />
-    <meta name="citation_issue" content={String(issueNumber)} />
+    {
+      issue && (
+        <>
+          <meta name="citation_volume" content={String(issue.entry.data.volume)} />
+          <meta name="citation_issue" content={String(issue.entry.data.issue)} />
+        </>
+      )
+    }
     {settings.issn && <meta name="citation_issn" content={settings.issn} />}
     <meta name="citation_abstract_html_url" content={pageUrl} />
     {pdf && <meta name="citation_pdf_url" content={new URL(pdfUrl(article), Astro.site).href} />}
     <meta property="article:published_time" content={isoDate(datePublished)} />
   </Fragment>
 
-  <div class:list={['wrap', 'layout', { 'with-contents': isLong }]}>
-    <article data-pagefind-body>
-      <header>
-        <p class="print-only" data-pagefind-ignore>{settings.journalName}, {issue.label}, {issue.season}</p>
-        <p class="issue no-print" data-pagefind-ignore>
-          <a href={issue.url}>{issue.label}, {issue.season}</a>
+  <article data-pagefind-body>
+    <header class="top">
+      <div class="wrap">
+        <p class="print-only" data-pagefind-ignore>
+          {settings.journalName}, {place}{issue && `, ${issue.season}`}
+        </p>
+        <p class="kind">
+          <a class="label" href={typeUrl(articleType)} data-pagefind-filter="type">{articleType}</a>
+          <span data-pagefind-ignore>{issue ? <a href={issue.url}>{place}</a> : place}</span>
         </p>
         <h1 data-pagefind-meta="title">{title}</h1>
         <ul class="authors" aria-label="Authors">
@@ -56,10 +88,6 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
               </li>
             ))
           }
-        </ul>
-        <ul class="tags" aria-label="Field and article type">
-          <li><a href={browseUrl('field', field)} data-pagefind-filter="field">{field}</a></li>
-          <li><a href={browseUrl('type', articleType)} data-pagefind-filter="type">{articleType}</a></li>
         </ul>
         <dl class="facts" data-pagefind-ignore>
           <div>
@@ -79,127 +107,154 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
             )
           }
         </dl>
+        <div class="button-row" data-pagefind-ignore>
+          {
+            pdf && (
+              <a class="button important" href={pdfUrl(article)} download>
+                Download PDF
+              </a>
+            )
+          }
+          <a class="button" href="#cite">Cite this article</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap layout">
+      <div class="main">
+        <section class="abstract" aria-labelledby="abstract-heading">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p>{abstract}</p>
+          <dl class="terms">
+            <div>
+              <dt>Keywords</dt>
+              <dd>{keywords.join(', ')}</dd>
+            </div>
+            <div>
+              <dt>Subject</dt>
+              <dd><a href={subjectUrl(field)} data-pagefind-filter="field">{field}</a></dd>
+            </div>
+          </dl>
+        </section>
+
         {
-          pdf && (
-            <a class="button" href={pdfUrl(article)} download data-pagefind-ignore>
-              Download PDF
-            </a>
+          isLong && (
+            <details class="contents-small no-print" data-pagefind-ignore>
+              <summary>In this article</summary>
+              <TableOfContents sections={sections} />
+            </details>
           )
         }
-      </header>
 
-      <section class="abstract" aria-labelledby="abstract-heading">
-        <h2 id="abstract-heading">Abstract</h2>
-        <p>{abstract}</p>
-        <p class="keywords"><strong>Keywords:</strong> {keywords.join(', ')}</p>
-      </section>
+        <div class="prose body">
+          <Content />
+        </div>
 
-      {
-        isLong && (
-          <details class="contents-small no-print" data-pagefind-ignore>
-            <summary>In this article</summary>
-            <TableOfContents sections={sections} />
-          </details>
-        )
-      }
-
-      <div class="prose body">
-        <Content />
+        <div data-pagefind-ignore>
+          <CitationBox article={article} issue={issue} url={pageUrl} />
+        </div>
       </div>
 
-      <div data-pagefind-ignore>
-        <CitationBox article={article} issue={issue} url={pageUrl} />
-        <p class="more no-print"><a href={issue.url}>More from {issue.label}</a></p>
+      <div class="side no-print" data-pagefind-ignore>
+        {
+          isLong && (
+            <section class="contents-side">
+              <h2 class="label">In this article</h2>
+              <TableOfContents sections={sections} />
+            </section>
+          )
+        }
+        {
+          others.length > 0 && (
+            <section>
+              <h2 class="label">{issue ? `More from ${issue.label}` : 'More articles in press'}</h2>
+              <ul class="others">
+                {others.map((other) => (
+                  <li>
+                    <a href={articleUrl(other)}>{other.data.title}</a>
+                    <span>{other.data.articleType}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <p class="reviewed">{settings.reviewStatement} <a href="/review-process/">See our review process.</a></p>
       </div>
-    </article>
-
-    {
-      isLong && (
-        <aside class="contents-side no-print">
-          <h2>In this article</h2>
-          <TableOfContents sections={sections} />
-        </aside>
-      )
-    }
-  </div>
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, var(--reading-width));
-    justify-content: center;
+  .top {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
   }
 
   .print-only {
     display: none;
   }
 
-  .issue {
-    margin-bottom: 0.65rem;
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0;
+    margin-bottom: 0.9rem;
+    color: var(--text-soft);
+    font-size: 0.925rem;
   }
 
-  .issue a {
-    display: inline-block;
-    padding-block: 0.35rem;
+  .kind a {
+    padding-block: 0.3rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kind a.label {
+    color: var(--navy);
+  }
+
+  .kind a:hover {
+    text-decoration: underline;
+  }
+
+  .kind a.label {
+    margin-right: 0.85rem;
+  }
+
+  @media (width >= 40rem) {
+    .kind span {
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--line-strong);
+    }
   }
 
   h1 {
-    font-size: clamp(2rem, 1.5rem + 2.3vw, 2.85rem);
-    line-height: 1.12;
+    max-width: 54rem;
+    font-size: clamp(2rem, 1.5rem + 2.3vw, 3rem);
+    line-height: 1.14;
     text-wrap: pretty;
     overflow-wrap: break-word;
   }
 
-  .authors,
-  .tags {
+  .authors {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+    margin-top: 1.4rem;
     padding: 0;
     list-style: none;
   }
 
-  .authors {
-    gap: 0.5rem 1.75rem;
-    margin-top: 1.5rem;
-    font-size: 1.075rem;
-  }
-
   .name {
-    font-weight: 600;
+    font: 600 1.25rem/1.4 var(--serif);
   }
 
   .grade {
     color: var(--text-soft);
     white-space: nowrap;
-  }
-
-  .tags {
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
-
-  .tags a {
-    display: block;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .tags a:hover {
-    border-color: var(--accent);
-    background: var(--surface);
-  }
-
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.25rem;
-    margin-block: 1.5rem;
-    font-size: 0.95rem;
   }
 
   dt {
@@ -211,27 +266,48 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     font-weight: 500;
   }
 
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2.25rem;
+    margin-block: 1.4rem 1.75rem;
+    font-size: 0.95rem;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem 5rem;
+    margin-top: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .main {
+    max-width: var(--reading-width);
+  }
+
   .abstract {
-    margin-top: 2.25rem;
-    padding: clamp(1.25rem, 4vw, 1.9rem);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface);
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line);
   }
 
   .abstract h2 {
-    margin-bottom: 0.6rem;
-    color: var(--accent);
-    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
   }
 
   .abstract p {
-    font: 400 1.0625rem/1.65 var(--serif);
+    font: 400 1.125rem/1.68 var(--serif);
   }
 
-  .abstract .keywords {
-    margin-top: 1rem;
-    font: 400 0.925rem/1.55 var(--sans);
+  .terms {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .terms div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
   }
 
   .body {
@@ -277,18 +353,13 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     text-decoration: none;
   }
 
-  .more {
-    margin-top: 2rem;
-  }
-
   .contents-small {
-    margin-top: 1.5rem;
-    border-block: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   .contents-small summary {
-    padding-block: 0.9rem;
-    color: var(--accent);
+    padding-block: 1rem;
+    color: var(--navy);
     font-weight: 600;
     cursor: pointer;
   }
@@ -297,14 +368,61 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     padding-bottom: 1rem;
   }
 
+  .side {
+    display: grid;
+    gap: 2.25rem;
+    align-self: start;
+  }
+
+  .side section {
+    border-top: 3px solid var(--navy);
+  }
+
+  .side h2 {
+    padding-block: 1rem 0.5rem;
+  }
+
   .contents-side {
     display: none;
   }
 
+  .others {
+    padding: 0;
+    list-style: none;
+  }
+
+  .others li {
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .others a {
+    display: block;
+    color: var(--text);
+    font: 600 1.0625rem/1.35 var(--serif);
+    text-decoration: none;
+  }
+
+  .others a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .others span {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .others span,
+  .reviewed {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+  }
+
   @media (width >= 64rem) {
-    .with-contents {
-      grid-template-columns: minmax(0, var(--reading-width)) 15rem;
-      gap: 5rem;
+    .layout {
+      grid-template-columns: minmax(0, var(--reading-width)) 18rem;
+      justify-content: space-between;
     }
 
     .contents-small {
@@ -312,23 +430,36 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     }
 
     .contents-side {
-      position: sticky;
-      top: calc(var(--header-height) + 2rem);
       display: block;
-      align-self: start;
-      max-height: calc(100dvh - var(--header-height) - 4rem);
-      overflow-y: auto;
     }
 
-    .contents-side h2 {
-      margin-bottom: 0.75rem;
-      font: 600 1rem/1.4 var(--sans);
+    /* Stays in view while reading, and scrolls by itself if it is too tall. */
+    .side {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+      max-height: calc(100dvh - var(--header-height) - 4rem);
+      overflow-y: auto;
     }
   }
 
   @media print {
     .layout {
       display: block;
+      margin-top: 14pt;
+    }
+
+    .main {
+      max-width: none;
+    }
+
+    .top {
+      padding: 0 0 10pt;
+      background: none;
+    }
+
+    /* The line at the top of the printed page already says this. */
+    .kind span {
+      display: none;
     }
 
     .print-only {
@@ -355,9 +486,12 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
     }
 
     .abstract {
-      margin-top: 14pt;
-      padding: 12pt;
+      padding-bottom: 10pt;
       break-inside: avoid;
+    }
+
+    .name {
+      font-size: 12pt;
     }
 
     .abstract h2 {
@@ -370,7 +504,8 @@ const pageUrl = new URL(articleUrl(article), Astro.site).href;
       font-size: 10pt;
     }
 
-    .abstract .keywords {
+    .terms {
+      margin-top: 8pt;
       font-size: 9.5pt;
     }
   }

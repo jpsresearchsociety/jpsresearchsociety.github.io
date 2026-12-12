@@ -12,6 +12,8 @@ const filesIn = (folder: string) =>
   existsSync(folder) ? readdirSync(folder).filter((name) => !name.startsWith('.')) : [];
 const issueNames = filesIn('content/issues').map((name) => name.replace(/\.mdx?$/, ''));
 const pdfNames = filesIn('content/pdfs');
+/** What an article writes as its issue before it has one. */
+const inPress = 'in press';
 
 /** Required text. `what` finishes the sentence "Add ...". */
 const text = (what: string) =>
@@ -93,7 +95,11 @@ const articles = defineCollection({
           .min(1, 'Add at least one author.'),
         field: oneOf(settings.fields, 'content/settings.yaml'),
         articleType: oneOf(settings.articleTypes, 'content/settings.yaml'),
-        issue: oneOf(issueNames.length ? issueNames : ['(no issues yet)'], 'the content/issues folder'),
+        issue: z.preprocess(
+          (value) => (typeof value === 'string' && /^in[ -]press$/i.test(value.trim()) ? inPress : value),
+          oneOf([...issueNames, inPress], 'the content/issues folder'),
+        ),
+        articleNumber: wholeNumber("the article's number in its issue").optional(),
         abstract: text('a summary of the article'),
         keywords: z
           .array(text('a keyword'), { error: 'This must be a list, with each keyword on its own line after a dash.' })
@@ -114,6 +120,10 @@ const articles = defineCollection({
     .refine((article) => article.datePublished >= article.dateReceived, {
       path: ['datePublished'],
       error: 'This is earlier than dateReceived. Check both dates.',
+    })
+    .refine((article) => article.issue === inPress || article.articleNumber, {
+      path: ['articleNumber'],
+      error: 'This is missing. Number the articles in an issue 1, 2, 3 and so on. The number is part of the citation.',
     }),
 });
 

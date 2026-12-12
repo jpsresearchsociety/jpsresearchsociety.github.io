@@ -1,0 +1,53 @@
+---
+// The light gray band with the title at the top of a page. Anything placed
+// inside the component shows under the opening sentence.
+import { sectionOf } from '../lib/menu';
+
+interface Props {
+  title: string;
+  intro?: string;
+  /** The small capitals above the title. Leave out to use the menu's name. */
+  label?: string;
+}
+
+const { title, intro, label = sectionOf(Astro.url.pathname)?.label } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="wrap">
+    {label && <p class="label">{label}</p>}
+    <h1>{title}</h1>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-header {
+    margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+    padding-block: clamp(2rem, 5vw, 3.25rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .label {
+    margin-bottom: 0.75rem;
+  }
+
+  .intro {
+    max-width: 42rem;
+    margin-top: 0.9rem;
+    color: var(--text-soft);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  @media print {
+    .page-header {
+      margin-bottom: 14pt;
+      padding: 0 0 10pt;
+      background: none;
+    }
+  }
+</style>

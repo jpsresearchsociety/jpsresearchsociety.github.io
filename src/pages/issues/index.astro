@@ -1,5 +1,6 @@
 ---
 import IssueCover from '../../components/IssueCover.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getIssues } from '../../lib/journal';
 
@@ -7,13 +8,11 @@ const issues = await getIssues();
 ---
 
 <BaseLayout title="Past Issues" description="Every issue of the journal, newest first.">
+  <PageHeader
+    title="Past Issues"
+    intro={issues.length ? 'Every issue we have published, newest first.' : 'Our first issue is on its way.'}
+  />
   <div class="wrap">
-    <header class="page-intro">
-      <h1>Past Issues</h1>
-      <p>
-        {issues.length ? 'Every issue we have published, newest first.' : 'Our first issue is on its way.'}
-      </p>
-    </header>
     <ol class="issues">
       {
         issues.map((issue, index) => (
@@ -60,10 +59,12 @@ const issues = await getIssues();
   }
 
   h2 a {
+    color: var(--text);
     text-decoration: none;
   }
 
   h2 a:hover {
+    color: var(--link);
     text-decoration: underline;
   }
 

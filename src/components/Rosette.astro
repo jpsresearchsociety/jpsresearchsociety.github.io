@@ -1,0 +1,26 @@
+---
+// The engraved line pattern of an issue. See src/lib/rosette.ts.
+import { rosette } from '../lib/rosette';
+
+interface Props {
+  volume: number;
+  issue: number;
+  /** A name for this drawing. Each drawing on a page needs its own. */
+  id: string;
+}
+
+const { volume, issue, id } = Astro.props;
+---
+
+<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="0.35" aria-hidden="true">
+  {
+    rosette(volume, issue).map((ring, index) => (
+      <>
+        <path id={`${id}-ring-${index}`} d={ring.path} />
+        {Array.from({ length: ring.copies - 1 }, (_, copy) => (
+          <use href={`#${id}-ring-${index}`} transform={`rotate(${+((copy + 1) * ring.step).toFixed(3)})`} />
+        ))}
+      </>
+    ))
+  }
+</svg>

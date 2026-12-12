@@ -1,0 +1,109 @@
+---
+// Every subject from content/settings.yaml, with how many articles it has.
+import PageHeader from '../../../components/PageHeader.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getArticles, subjectUrl } from '../../../lib/journal';
+import { HEIGHT, WIDTH } from '../../../lib/patterns';
+import { settings, slugify } from '../../../lib/settings';
+
+const articles = await getArticles();
+const subjects = settings.fields.map((name) => ({
+  name,
+  slug: slugify(name),
+  count: articles.filter(({ article }) => article.data.field === name).length,
+}));
+---
+
+<BaseLayout title="Browse by Subject" description="Every subject the journal publishes, with the articles in each one.">
+  <PageHeader title="Browse by Subject" intro="Choose a subject to see its articles." />
+  <div class="wrap">
+    <ul>
+      {
+        subjects.map(({ name, slug, count }) => (
+          <li>
+            <img
+              src={`/pictures/subject-${slug}.svg`}
+              alt=""
+              width={WIDTH}
+              height={HEIGHT}
+              style={`background: var(--subject-${slug}, var(--subject-other))`}
+            />
+            <h2>{count > 0 ? <a href={subjectUrl(name)}>{name}</a> : name}</h2>
+            <p>{count === 0 ? 'No articles yet' : `${count} ${count === 1 ? 'article' : 'articles'}`}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 2.5rem 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  h2 {
+    margin-top: 0.9rem;
+    font-size: 1.3rem;
+  }
+
+  h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  /* Makes the whole block, picture included, clickable. */
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  p {
+    color: var(--text-soft);
+  }
+
+  @media (width < 36rem) {
+    ul {
+      gap: 1.25rem;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      column-gap: 1.1rem;
+      align-content: center;
+    }
+
+    img {
+      grid-row: 1 / 3;
+      aspect-ratio: 4 / 3;
+    }
+
+    h2 {
+      align-self: end;
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+  }
+</style>

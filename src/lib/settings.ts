@@ -36,6 +36,7 @@ const list = z
 const schema = z.strictObject(
   {
     journalName: requiredText,
+    subtitle: requiredText,
     tagline: text,
     contactEmail: requiredText.refine(
       (value) => isPlaceholder(value) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
@@ -51,7 +52,17 @@ const schema = z.strictObject(
     ),
     deadline: requiredText,
     mission: requiredText,
+    reviewStatement: requiredText,
     callForSubmissions: requiredText,
+    callTopics: z
+      .array(
+        z.strictObject({
+          topic: requiredText,
+          status: z.enum(['Open', 'Closed'], { error: 'must be Open or Closed.' }),
+        }),
+        { error: 'must be a list. Each topic starts with a dash and has a topic and a status.' },
+      )
+      .default([]),
     clubName: requiredText,
     schoolName: requiredText,
     location: requiredText,

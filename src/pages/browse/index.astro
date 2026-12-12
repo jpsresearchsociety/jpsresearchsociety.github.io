@@ -1,10 +1,11 @@
 ---
 // All articles, with filters and search. The filters are pure CSS, so they work
 // without JavaScript. Search needs JavaScript and a finished build.
-import ArticleEntry from '../components/ArticleEntry.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getArticles } from '../lib/journal';
-import { settings, slugify } from '../lib/settings';
+import ArticleEntry from '../../components/ArticleEntry.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles } from '../../lib/journal';
+import { settings, slugify } from '../../lib/settings';
 
 const articles = await getArticles();
 const fields = settings.fields.map((name) => ({ name, slug: slugify(name) }));
@@ -30,26 +31,22 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
 ---
 
 <BaseLayout
-  title="Browse Articles"
-  description="Search every article in the journal, or filter by research field and article type."
+  title="Search All Articles"
+  description="Search every article in the journal, or filter by subject and article type."
 >
   <style is:inline slot="head" set:html={rules.join('\n')} />
 
+  <PageHeader title="Search All Articles" intro="Search every article we have published, or narrow the list by subject and type." />
   <div class="wrap browse">
-    <header class="page-intro">
-      <h1>Browse</h1>
-      <p>Search every article we have published, or filter by field and type.</p>
-    </header>
-
     <form class="controls" id="controls" role="search" autocomplete="off">
       <div class="control search" id="search-box" hidden>
         <label for="query">Search</label>
         <input type="search" id="query" placeholder="Topic, author, or keyword" enterkeyhint="search" />
       </div>
       <div class="control">
-        <label for="field">Field</label>
+        <label for="field">Subject</label>
         <select id="field">
-          <option value="">All fields</option>
+          <option value="">All subjects</option>
           {fields.map(({ name, slug }) => <option value={slug} data-name={name}>{name}</option>)}
         </select>
       </div>
@@ -60,7 +57,7 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
           {types.map(({ name, slug }) => <option value={slug} data-name={name}>{name}</option>)}
         </select>
       </div>
-      <button class="button quiet" type="reset">Clear</button>
+      <button class="button" type="reset">Clear</button>
     </form>
     <noscript>
       <p class="message">Search needs JavaScript, which is turned off in this browser. The filters still work.</p>
@@ -70,7 +67,7 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
     <section id="results" aria-label="Search results" hidden></section>
 
     <section id="all-articles" aria-label="Articles">
-      {articles.map(({ article, issue }) => <ArticleEntry article={article} issue={issue} heading="h2" />)}
+      {articles.map(({ article }) => <ArticleEntry article={article} heading="h2" showField showAbstract />)}
       <p class="no-match">No articles match these filters yet.</p>
     </section>
   </div>
@@ -177,9 +174,8 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
     display: grid;
     gap: 1rem;
     align-items: end;
-    padding: clamp(1.1rem, 3vw, 1.5rem);
-    border-radius: 6px;
-    background: var(--surface);
+    padding-bottom: 1.75rem;
+    border-bottom: 3px solid var(--navy);
   }
 
   .control {
@@ -222,18 +218,6 @@ for (const field of ['', ...fields.map(({ slug }) => slug)]) {
 
   .message:empty {
     margin: 0;
-  }
-
-  #all-articles > :global(.entry),
-  #results > :global(.entry) {
-    max-width: none;
-    padding-block: 1.75rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  #all-articles :global(.abstract),
-  #results :global(.abstract) {
-    max-width: 46rem;
   }
 
   .no-match {

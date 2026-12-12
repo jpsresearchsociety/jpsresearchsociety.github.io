@@ -1,0 +1,101 @@
+---
+// The topics the journal is looking for, and the next deadline. The words come
+// from content/settings.yaml.
+import { settings } from '../lib/settings';
+
+interface Props {
+  /** The Submit page leaves out the button, because you are already there. */
+  button?: boolean;
+}
+
+const { button = false } = Astro.props;
+const { callForSubmissions, callTopics, deadline } = settings;
+---
+
+<section class="calls" aria-labelledby="calls-heading">
+  <h2 class="label" id="calls-heading">Calls for submissions</h2>
+  <p>{callForSubmissions}</p>
+  {
+    callTopics.length > 0 && (
+      <ul>
+        {callTopics.map(({ topic, status }) => (
+          <li>
+            <span>{topic}</span>
+            <span class:list={['status', status.toLowerCase()]}>{status}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="deadline">Next deadline <strong>{deadline}</strong></p>
+  {
+    button && (
+      <a class="button important" href="/submit/">
+        Submit your research
+      </a>
+    )
+  }
+</section>
+
+<style>
+  .calls {
+    border-top: 3px solid var(--navy);
+  }
+
+  h2 {
+    padding-block: 1rem 0.75rem;
+  }
+
+  ul {
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+    font: 600 1.0625rem/1.35 var(--serif);
+  }
+
+  .status {
+    flex: none;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    color: var(--text-soft);
+    font: 600 0.75rem/1.4 var(--sans);
+  }
+
+  .status.open {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .deadline {
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--line);
+  }
+
+  ul + .deadline {
+    margin-top: 0;
+  }
+
+  p + .deadline {
+    margin-top: 1rem;
+  }
+
+  .deadline strong {
+    display: block;
+    font: 600 1.25rem/1.35 var(--serif);
+  }
+
+  .button {
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+</style>

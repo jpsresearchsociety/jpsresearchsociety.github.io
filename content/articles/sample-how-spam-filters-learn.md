@@ -6,6 +6,7 @@ authors:
 field: Computer Science
 articleType: Review Article
 issue: volume-1-issue-1
+articleNumber: 2
 abstract: >-
   This is a sample abstract for a review article. A review does not report a new
   experiment. It explains what published studies say about one question. This

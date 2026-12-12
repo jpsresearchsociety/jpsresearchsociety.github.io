@@ -10,6 +10,7 @@ authors:
 field: Social Sciences
 articleType: Research Brief
 issue: volume-1-issue-1
+articleNumber: 3
 abstract: >-
   This is a sample abstract for a research brief, which is a short report. We
   pretend to have asked 50 students how they use their phones at lunch. In this

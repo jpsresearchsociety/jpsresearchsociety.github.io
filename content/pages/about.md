@@ -1,6 +1,6 @@
 ---
-title: "About and Editorial Board"
-description: "The mission of the JPS Research Society, how the journal works, and the student editorial board and faculty advisor behind it."
+title: "About the Journal"
+description: "What the journal publishes, who runs it, and how JPS students can join."
 intro: "The journal is run by students, for students, at John P. Stevens High School in Edison, New Jersey."
 ---
 
@@ -12,8 +12,19 @@ We publish work from every field. A survey in psychology, a proof in mathematics
 
 ## How the journal works
 
-Students write the papers, and students review and edit them. Reviewers look for a clear question, methods that fit it, and conclusions the evidence supports. Our faculty advisor guides the board and looks over papers before they are published. [BOARD TO CONFIRM]
+Students write the papers, and students review and edit them. The [Review Process](/review-process/) page lists each step, and the [Editorial Board](/editorial-board/) page shows who does the work.
 
 Everything we publish is free to read. There is no cost to submit or to be published.
 
 This is a high school journal. Our reviewers are students, not professional scientists, so please read each article as student work.
+
+## Get involved
+
+There are several ways to take part, and none of them need experience.
+
+* **Write.** Send us your own research. Start with the page [For Authors](/for-authors/).
+* **Review.** Read papers by other students and help them improve. See the page [For Reviewers](/for-reviewers/).
+* **Edit and design.** Help with editing, page layout, and this website.
+* **Join the club.** Come to a JPS Research Society meeting. [BOARD TO CONFIRM]
+
+To get started, write to us through the [Contact](/contact/) page.

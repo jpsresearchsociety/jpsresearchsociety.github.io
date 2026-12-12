@@ -8,6 +8,7 @@ authors:
 field: Biology
 articleType: Original Research
 issue: volume-1-issue-1
+articleNumber: 1
 abstract: >-
   This is a sample abstract for a study that never took place. It shows how a
   summary looks on the website. We grew 60 imaginary radish seedlings under red,

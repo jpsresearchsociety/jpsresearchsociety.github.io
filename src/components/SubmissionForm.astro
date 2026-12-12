@@ -14,7 +14,7 @@ const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
     ready ? (
       <>
         <p>The form is a Google Form. It opens in a new tab, or you can fill it out right here.</p>
-        <a class="button" href={formLink} target="_blank" rel="noopener">
+        <a class="button important" href={formLink} target="_blank" rel="noopener">
           Open the form in a new tab
         </a>
         <details>
@@ -50,7 +50,7 @@ const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
 
   summary {
     padding-block: 0.6rem;
-    color: var(--accent);
+    color: var(--link);
     font-weight: 600;
     cursor: pointer;
   }
@@ -62,7 +62,6 @@ const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
     min-height: 36rem;
     margin-top: 1rem;
     border: 1px solid var(--line);
-    border-radius: 6px;
     background: #fff;
   }
 
@@ -70,7 +69,6 @@ const embedLink = ready ? `${formLink.split('?')[0]}?embedded=true` : '';
     width: 100%;
     padding: 1.5rem;
     border: 1.5px dashed var(--line-strong);
-    border-radius: 6px;
     overflow-wrap: anywhere;
   }
 </style>

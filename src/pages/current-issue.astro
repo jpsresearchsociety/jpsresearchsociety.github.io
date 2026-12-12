@@ -1,5 +1,6 @@
 ---
 import IssueContents from '../components/IssueContents.astro';
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getIssues } from '../lib/journal';
 
@@ -17,14 +18,19 @@ const [latest] = await getIssues();
     latest ? (
       <IssueContents issue={latest} />
     ) : (
-      <div class="wrap">
-        <header class="page-intro">
-          <h1>Current Issue</h1>
-          <p>
-            Our first issue is on its way. Would you like to be in it? <a href="/submit/">Submit your research.</a>
-          </p>
-        </header>
-      </div>
+      <PageHeader title="Current Issue" intro="Our first issue is on its way. Would you like to be in it?">
+        <p class="action">
+          <a class="button important" href="/submit/">
+            Submit your research
+          </a>
+        </p>
+      </PageHeader>
     )
   }
 </BaseLayout>
+
+<style>
+  .action {
+    margin-top: 1.75rem;
+  }
+</style>

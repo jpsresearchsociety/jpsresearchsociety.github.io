@@ -16,7 +16,7 @@ No. Submitting, publishing, and reading are all free.
 
 ### Can I submit a project from a class or a science fair?
 
-Yes, as long as the work is yours and the class or program allows you to publish it.
+Yes, as long as the work is yours and the class or program allows you to publish it. The page [For Authors](/for-authors/) has the details.
 
 ### My results did not support my hypothesis. Can I still submit?
 
@@ -24,11 +24,11 @@ Yes. A careful study with an unexpected result is still useful, and we judge the
 
 ### How long does review take?
 
-Plan for about 6 weeks from submission to a final decision. The [Submit page](/submit/) lists each step. [BOARD TO CONFIRM]
+Plan for about 6 weeks from submission to a final decision. The [Review Process](/review-process/) page lists each step. [BOARD TO CONFIRM]
 
 ### Can I cite an article from this journal?
 
-Yes. Every article page has a "How to cite" box with a citation in APA style.
+Yes. Every article page has a "Cite this article" box with a citation you can copy, including one in APA style.
 
 ### I found a mistake in an article. What should I do?
 

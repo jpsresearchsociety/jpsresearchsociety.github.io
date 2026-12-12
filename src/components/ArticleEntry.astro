@@ -1,71 +1,116 @@
 ---
-// One article in a list: on the home page, in an issue, and on Browse.
-import { articleUrl, formatDate, pdfUrl, shorten, type Article, type Issue } from '../lib/journal';
+// One article in a list: a picture, the article type and date, the title and the
+// authors. Used on the home page, in issues, and on the Browse pages. The search
+// on the Browse page copies these, and finds them by "entry" and "title".
+import { Image } from 'astro:assets';
+import { firstFigure } from '../lib/figures';
+import { articleUrl, formatDate, isoDate, shorten, type Article } from '../lib/journal';
+import { HEIGHT, WIDTH } from '../lib/patterns';
 import { slugify } from '../lib/settings';
 
 interface Props {
   article: Article;
-  /** Pass the issue to show which one the article is in. */
-  issue?: Issue;
   heading?: 'h2' | 'h3' | 'h4';
   showField?: boolean;
   showAbstract?: boolean;
+  /** Set on articles visible as soon as the page opens. */
+  eager?: boolean;
 }
 
-const { article, issue, heading: Heading = 'h3', showField = true, showAbstract = true } = Astro.props;
-const { title, authors, field, articleType, abstract, pdf, datePublished } = article.data;
+const { article, heading: Heading = 'h3', showField = false, showAbstract = false, eager = false } = Astro.props;
+const { title, authors, field, articleType, abstract, datePublished } = article.data;
+const figure = await firstFigure(article);
+const subject = slugify(field);
+const loading = eager ? 'eager' : 'lazy';
 ---
 
-<article class="entry" data-field={slugify(field)} data-type={slugify(articleType)}>
-  <p class="kind">
-    {showField && <span class="field">{field}</span>}
-    <span>{articleType}</span>
-  </p>
-  <Heading class="title"><a href={articleUrl(article)}>{title}</a></Heading>
-  <p class="authors">{authors.map((author) => author.name).join(', ')}</p>
-  {showAbstract && <p class="abstract">{shorten(abstract, 210)}</p>}
-  {
-    (issue || pdf) && (
-      <p class="details">
-        {issue && (
-          <>
-            <a href={issue.url}>{issue.label}</a>
-            <span>{formatDate(datePublished)}</span>
-          </>
-        )}
-        {pdf && (
-          <a href={pdfUrl(article)}>
-            PDF<span class="visually-hidden"> of {title}</span>
-          </a>
-        )}
-      </p>
-    )
-  }
+<article class="entry" data-field={subject} data-type={slugify(articleType)}>
+  {/* The title next to it is the same link, so screen readers and the Tab key skip this one. */}
+  <a
+    class:list={['picture', { figure }]}
+    href={articleUrl(article)}
+    tabindex="-1"
+    aria-hidden="true"
+    style={figure ? undefined : `--subject: var(--subject-${subject}, var(--subject-other))`}
+  >
+    {
+      figure ? (
+        <Image src={figure} alt="" width={240} densities={[1, 2]} loading={loading} />
+      ) : (
+        <img src={`/pictures/article-${article.id}.svg`} alt="" width={WIDTH} height={HEIGHT} loading={loading} />
+      )
+    }
+  </a>
+  <div class="words">
+    <p class="kind">
+      <span class="label">{articleType}</span>
+      <time datetime={isoDate(datePublished)}>{formatDate(datePublished)}</time>
+      {article.data.issue === 'in press' && <span>In press</span>}
+    </p>
+    <Heading class="title"><a href={articleUrl(article)}>{title}</a></Heading>
+    <p class="authors">{authors.map((author) => author.name).join(', ')}</p>
+    {showAbstract && <p class="abstract">{shorten(abstract, 190)}</p>}
+    {showField && <p class="field">{field}</p>}
+  </div>
 </article>
 
 <style>
   .entry {
     display: grid;
-    gap: 0.4rem;
-    max-width: 46rem;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: start;
+    padding-block: 1.6rem;
+    border-bottom: 1px solid var(--line);
   }
 
-  .kind,
-  .details {
+  .picture {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--subject);
+  }
+
+  .picture.figure {
+    border: 1px solid var(--line);
+    background: var(--background);
+  }
+
+  .picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Shows a whole chart and never cuts off its axes. */
+  .picture.figure img {
+    object-fit: contain;
+  }
+
+  .words {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .kind {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15rem 1rem;
+    align-items: center;
+    gap: 0.2rem 0;
+    margin-top: -0.2rem;
     color: var(--text-soft);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 
-  .field {
-    color: var(--accent);
-    font-weight: 600;
+  .kind > * {
+    margin-right: 0.75rem;
   }
 
   .title {
-    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
+    font-size: clamp(1.2rem, 1.05rem + 0.65vw, 1.5rem);
+    font-weight: 700;
     line-height: 1.25;
     text-wrap: pretty;
   }
@@ -75,21 +120,48 @@ const { title, authors, field, articleType, abstract, pdf, datePublished } = art
     text-decoration: none;
   }
 
-  .title a:hover {
-    color: var(--accent);
+  .title a:hover,
+  .picture:hover + .words .title a {
+    color: var(--link);
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
   }
 
   .authors {
-    font-weight: 500;
+    color: var(--text);
+    font: 550 1.0625rem/1.4 var(--serif);
+    font-variant-caps: small-caps;
+    letter-spacing: 0.035em;
   }
 
-  .abstract {
+  .abstract,
+  .field {
     color: var(--text-soft);
+    font-size: 0.95rem;
   }
 
-  .details {
-    margin-top: 0.15rem;
+  @media (width >= 40rem) {
+    .entry {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      gap: 1.75rem;
+      padding-block: 2rem;
+    }
+
+    .kind > * {
+      margin-right: 0;
+    }
+
+    .kind > * + * {
+      margin-left: 0.75rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--line-strong);
+    }
+  }
+
+  @media print {
+    .entry {
+      padding-block: 10pt;
+      break-inside: avoid;
+    }
   }
 </style>

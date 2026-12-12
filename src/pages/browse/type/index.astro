@@ -1,0 +1,61 @@
+---
+// The newest articles of every type from content/settings.yaml.
+import ArticleEntry from '../../../components/ArticleEntry.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getArticles, typeUrl } from '../../../lib/journal';
+import { settings } from '../../../lib/settings';
+
+const SHOWN = 3;
+const articles = await getArticles();
+const types = settings.articleTypes.map((name) => ({
+  name,
+  articles: articles.filter(({ article }) => article.data.articleType === name),
+}));
+---
+
+<BaseLayout title="Browse by Article Type" description="The newest articles of each type the journal publishes.">
+  <PageHeader title="Browse by Article Type" intro="The newest articles of each type we publish." />
+  <div class="wrap types">
+    {
+      types.map(({ name, articles }) => (
+        <section>
+          <h2>{name}</h2>
+          {articles.slice(0, SHOWN).map(({ article }) => (
+            <ArticleEntry article={article} showField />
+          ))}
+          {articles.length === 0 && <p class="empty">No articles of this type yet.</p>}
+          {articles.length > SHOWN && (
+            <p class="more">
+              <a class="more-link" href={typeUrl(name)}>
+                View more<span class="visually-hidden"> articles of the type {name}</span>
+              </a>
+            </p>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .types {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  h2 {
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--navy);
+  }
+
+  .empty {
+    padding-block: 1.5rem;
+    color: var(--text-soft);
+  }
+
+  .more {
+    margin-top: 1.25rem;
+  }
+</style>

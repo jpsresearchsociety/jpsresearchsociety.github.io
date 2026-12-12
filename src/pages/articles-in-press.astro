@@ -1,0 +1,29 @@
+---
+// Articles that are finished and online, but not part of an issue yet.
+import ArticleEntry from '../components/ArticleEntry.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getArticlesInPress } from '../lib/journal';
+
+const articles = await getArticlesInPress();
+const intro = 'Articles that are accepted and ready to read, but not part of an issue yet.';
+---
+
+<BaseLayout title="Articles in Press" description={intro}>
+  <PageHeader title="Articles in Press" intro={intro} />
+  <div class="wrap">
+    {articles.map(({ article }) => <ArticleEntry article={article} heading="h2" showField />)}
+    {
+      articles.length === 0 && (
+        <>
+          <p>There are no articles in press right now. You can read every published article in our issues.</p>
+          <p>
+            <a class="more-link" href="/issues/">
+              See past issues
+            </a>
+          </p>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
