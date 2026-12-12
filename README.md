@@ -162,7 +162,7 @@ Search these files for **[BOARD TO CONFIRM]**. It marks rules the editorial boar
 
 ## Change the colors or fonts
 
-All colors and fonts are in one file, `src/styles/theme.css`. Each color has a note that says what it is for. Navy is for the top bar, the home page banner, side panels, and the bottom of the page. Red is only for the most important buttons. The last group holds the color of each subject. If you add a subject to the settings, you can give it a color there too.
+All colors and fonts are in one file, `src/styles/theme.css`. Each color has a note that says what it is for. Navy is for the home page banner, side panels, and the bottom of the page. Red is only for the most important buttons. The last group holds the color of each subject. If you add a subject to the settings, you can give it a color there too.
 
 After you change a color, check it with the [contrast checker](https://webaim.org/resources/contrastchecker/). Text needs a ratio of 4.5 or more.
 

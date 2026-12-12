@@ -12,8 +12,8 @@
   color-scheme: light;
 
   /* ---------- Brand navy ----------
-     For the top bar, the hero, the side panels and the footer. Always has
-     white text on it. Keep it off the normal page background. */
+     For the hero, the side panels and the footer. Always has white text on it.
+     Keep it off the normal page background. */
   --navy: #13294b;
   --navy-deep: #0a1a33; /* the bar at the very bottom */
   --on-navy: #ffffff;
